@@ -36,10 +36,10 @@ function initMap() {
   legend.onAdd = function () {
     const div = L.DomUtil.create('div', 'legend');
     div.innerHTML = `
-      <h4>Магадлал</h4>
+      <h4>Probability</h4>
       <div class="legend-gradient" style="background: linear-gradient(to right, #00ff00, #ffff00, #ff8800, #ff4400, #ff0000);"></div>
       <div style="display:flex;justify-content:space-between;">
-        <span>Бага</span><span>Өндөр</span>
+        <span>Low</span><span>High</span>
       </div>
     `;
     return div;
@@ -98,17 +98,17 @@ async function downloadWeather() {
   const name = document.getElementById('weather-location-name').value.trim() || `${lat}_${lon}`;
 
   if (isNaN(lat) || isNaN(lon)) {
-    showToast('Өргөрөг (Latitude) болон Уртраг (Longitude) оруулна уу!', 'error');
+    showToast('Please enter valid Latitude and Longitude!', 'error');
     return;
   }
   if (lat < -90 || lat > 90 || lon < -180 || lon > 180) {
-    showToast('Буруу координат! Latitude: -90-90, Longitude: -180-180', 'error');
+    showToast('Invalid coordinates! Latitude: -90-90, Longitude: -180-180', 'error');
     return;
   }
 
   const btn = document.getElementById('btn-download-weather');
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span> Татаж байна...';
+  btn.innerHTML = '<span class="spinner"></span> Downloading...';
 
   try {
     const resp = await fetch('/api/v1/weather/download', {
@@ -119,16 +119,16 @@ async function downloadWeather() {
     const data = await resp.json();
 
     if (data.status === 'success') {
-      showToast(`${data.row_count} мөр цаг агаарын өгөгдөл татагдлаа!`, 'success');
+      showToast(`${data.row_count} weather data rows downloaded!`, 'success');
       loadWeatherList();
     } else {
-      showToast('Алдаа: ' + (data.message || 'Мэдэгдэхгүй'), 'error');
+      showToast('Error: ' + (data.message || 'Unknown'), 'error');
     }
   } catch (e) {
-    showToast('Серверт холбогдох боломжгүй: ' + e.message, 'error');
+    showToast('Cannot connect to server: ' + e.message, 'error');
   } finally {
     btn.disabled = false;
-    btn.innerHTML = '⬇ Цаг агаар татах';
+    btn.innerHTML = '⬇ Download Weather';
   }
 }
 
@@ -140,26 +140,26 @@ async function loadWeatherList() {
     const select = document.getElementById('pred-weather-file');
 
     if (!data.files || data.files.length === 0) {
-      container.innerHTML = '<p class="text-muted">Өгөгдөл байхгүй байна.</p>';
-      select.innerHTML = '<option value="">-- Эхлээд цаг агаар татна уу --</option>';
+      container.innerHTML = '<p class="text-muted">No weather data yet.</p>';
+      select.innerHTML = '<option value="">-- Download weather data first --</option>';
       return;
     }
 
     let html = '';
-    let selectHtml = '<option value="">-- Цаг агаарын файл сонгох --</option>';
+    let selectHtml = '<option value="">-- Select weather file --</option>';
 
     data.files.forEach(f => {
-      const dt = new Date(f.modified).toLocaleString('mn-MN');
+      const dt = new Date(f.modified).toLocaleString();
       const loc = f.location_name || 'Unknown';
       const coord = f.latitude ? `${f.latitude.toFixed(2)}, ${f.longitude.toFixed(2)}` : '';
       html += `
         <div class="weather-item">
           <div class="info">
             <div class="name">${loc}</div>
-            <div class="meta">${coord} • ${dt} • ${f.row_count} мөр</div>
+            <div class="meta">${coord} • ${dt} • ${f.row_count} rows</div>
           </div>
           <div class="actions">
-            <button class="btn btn-sm" onclick="selectWeather('${f.filename}')">Сонгох</button>
+            <button class="btn btn-sm" onclick="selectWeather('${f.filename}')">Select</button>
             <button class="btn btn-sm btn-danger" onclick="deleteWeather('${f.filename}')">✕</button>
           </div>
         </div>
@@ -183,13 +183,13 @@ async function selectWeather(filename) {
     const data = await resp.json();
 
     if (data.error) {
-      showToast('Алдаа: ' + data.error, 'error');
+      showToast('Error: ' + data.error, 'error');
       return;
     }
 
     currentWeatherRows = data.rows || [];
     showWeatherDetail(data);
-    showToast(`"${filename}" сонгогдлоо`, 'success');
+    showToast(`"${filename}" selected`, 'success');
 
     document.querySelector('[data-page="predict"]').click();
 
@@ -202,7 +202,7 @@ async function selectWeather(filename) {
       }
     }
   } catch (e) {
-    showToast('Алдаа: ' + e.message, 'error');
+    showToast('Error: ' + e.message, 'error');
   }
 }
 
@@ -219,12 +219,12 @@ function showWeatherDetail(data) {
 
   info.innerHTML = `
     <div class="stat-card">
-      <div class="label">Байршил</div>
+      <div class="label">Location</div>
       <div class="value">${first.location_name || 'Unknown'} (${first.latitude || '?'}, ${first.longitude || '?'})</div>
     </div>
     <div class="stat-card">
-      <div class="label">Цагийн цэгүүд / Даралтын түвшин</div>
-      <div class="value">${uniqueTimes} цаг × ${Math.round(rowCount / uniqueTimes)} түвшин</div>
+      <div class="label">Time Steps / Pressure Levels</div>
+      <div class="value">${uniqueTimes} hrs × ${Math.round(rowCount / uniqueTimes)} levels</div>
     </div>
   `;
 
@@ -246,14 +246,14 @@ function showWeatherDetail(data) {
 }
 
 async function deleteWeather(filename) {
-  if (!confirm(`"${filename}" устгах уу?`)) return;
+  if (!confirm(`Delete "${filename}"?`)) return;
   try {
     await fetch('/api/v1/weather/delete', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ filename }),
     });
-    showToast('Устгагдлаа', 'success');
+    showToast('Deleted', 'success');
     loadWeatherList();
 
     if (currentWeatherFile === filename) {
@@ -262,7 +262,7 @@ async function deleteWeather(filename) {
       document.getElementById('right-panel').classList.remove('visible');
     }
   } catch (e) {
-    showToast('Устгахад алдаа: ' + e.message, 'error');
+    showToast('Delete error: ' + e.message, 'error');
   }
 }
 
@@ -271,7 +271,7 @@ async function deleteWeather(filename) {
 async function runPrediction() {
   const weatherFile = currentWeatherFile || document.getElementById('pred-weather-file').value;
   if (!weatherFile) {
-    showToast('Эхлээд цаг агаарын өгөгдөл сонгоно уу!', 'warning');
+    showToast('Please select weather data first!', 'warning');
     return;
   }
 
@@ -287,7 +287,7 @@ async function runPrediction() {
   const btn = document.getElementById('btn-predict');
   const status = document.getElementById('prediction-status');
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span> Таамаглаж байна...';
+  btn.innerHTML = '<span class="spinner"></span> Predicting...';
   status.innerHTML = '';
 
   clearMapOverlays();
@@ -308,19 +308,19 @@ async function runPrediction() {
     const data = await resp.json();
 
     if (data.status === 'error') {
-      showToast('Таамаглал амжилтгүй: ' + data.message, 'error');
-      status.innerHTML = `<p class="text-muted">❌ Алдаа: ${data.message}</p>`;
+      showToast('Prediction failed: ' + data.message, 'error');
+      status.innerHTML = `<p class="text-muted">❌ Error: ${data.message}</p>`;
       return;
     }
 
     showPredictionResult(data, lat, lon);
-    showToast(`Таамаглал дуусла! ${data.ensemble_count} хувилбар`, 'success');
+    showToast(`Prediction complete! ${data.ensemble_count} ensemble runs`, 'success');
   } catch (e) {
-    showToast('Серверт холбогдоход алдаа: ' + e.message, 'error');
-    status.innerHTML = `<p class="text-muted">❌ Алдаа: ${e.message}</p>`;
+    showToast('Server error: ' + e.message, 'error');
+    status.innerHTML = `<p class="text-muted">❌ Error: ${e.message}</p>`;
   } finally {
     btn.disabled = false;
-    btn.innerHTML = '🎯 Байрлал таамаглах';
+    btn.innerHTML = '🎯 Predict Location';
   }
 }
 
@@ -340,19 +340,19 @@ function showPredictionResult(data, launchLat, launchLon) {
   const info = document.getElementById('prediction-info');
   info.innerHTML = `
     <div class="stat-card">
-      <div class="label">Хөөрөх цэг</div>
+      <div class="label">Launch Point</div>
       <div class="value">${launchLat.toFixed(4)}, ${launchLon.toFixed(4)}</div>
     </div>
     <div class="stat-card">
-      <div class="label">Тэсрэх өндөр</div>
-      <div class="value">${burst.altitude.toLocaleString()} м</div>
+      <div class="label">Burst Altitude</div>
+      <div class="value">${burst.altitude.toLocaleString()} m</div>
     </div>
     <div class="stat-card">
-      <div class="label">Буух цэг</div>
+      <div class="label">Landing Point</div>
       <div class="value">${landing.latitude.toFixed(4)}, ${landing.longitude.toFixed(4)}</div>
     </div>
     <div class="stat-card">
-      <div class="label">Таамагласан хувилбарууд</div>
+      <div class="label">Ensemble Runs</div>
       <div class="value">${data.ensemble_count}</div>
     </div>
   `;
@@ -368,18 +368,18 @@ function showPredictionResult(data, launchLat, launchLon) {
 
     const stats = document.getElementById('landing-stats');
     stats.innerHTML = `
-      <h4>Буух цэгийн статистик</h4>
+      <h4>Landing Statistics</h4>
       <div class="stat-card">
-        <div class="label">Дундаж буух цэг</div>
+        <div class="label">Mean Landing Point</div>
         <div class="value">${meanLat.toFixed(4)}, ${meanLon.toFixed(4)}</div>
       </div>
       <div class="stat-card">
-        <div class="label">Стандарт хазайлт (Lat/Lon)</div>
+        <div class="label">Std Deviation (Lat/Lon)</div>
         <div class="value">±${stdLat.toFixed(4)}° / ±${stdLon.toFixed(4)}°</div>
       </div>
       <div class="stat-card">
-        <div class="label">95% итгэх интервал радиус</div>
-        <div class="value">~${(2.45 * Math.sqrt(stdLat ** 2 + stdLon ** 2) * 111).toFixed(1)} км</div>
+        <div class="label">95% Confidence Radius</div>
+        <div class="value">~${(2.45 * Math.sqrt(stdLat ** 2 + stdLon ** 2) * 111).toFixed(1)} km</div>
       </div>
     `;
   }
@@ -395,7 +395,7 @@ function drawPrediction(ideal, launchLat, launchLon, heatmapData) {
   launchMarker = L.circleMarker([launchLat, launchLon], {
     color: '#2196f3', fillColor: '#2196f3', fillOpacity: 0.8, radius: 10,
   }).addTo(map);
-  launchMarker.bindPopup('<b>🚀 Хөөрөх цэг</b>');
+  launchMarker.bindPopup('<b>🚀 Launch Point</b>');
 
   // Ascent trajectory
   if (ideal.ascent && ideal.ascent.length > 0) {
@@ -418,7 +418,7 @@ function drawPrediction(ideal, launchLat, launchLon, heatmapData) {
     burstMarker = L.circleMarker([ideal.burst.latitude, ideal.burst.longitude], {
       color: '#ff9800', fillColor: '#ff9800', fillOpacity: 0.8, radius: 8,
     }).addTo(map);
-    burstMarker.bindPopup(`<b>💥 Тэсрэх цэг</b><br>Өндөр: ${ideal.burst.altitude.toLocaleString()} м`);
+    burstMarker.bindPopup(`<b>💥 Burst Point</b><br>Altitude: ${ideal.burst.altitude.toLocaleString()} m`);
   }
 
   // Landing marker
@@ -426,7 +426,7 @@ function drawPrediction(ideal, launchLat, launchLon, heatmapData) {
     landingMarker = L.circleMarker([ideal.landing.latitude, ideal.landing.longitude], {
       color: '#f44336', fillColor: '#f44336', fillOpacity: 0.8, radius: 10,
     }).addTo(map);
-    landingMarker.bindPopup('<b>🛬 Буух цэг</b>');
+    landingMarker.bindPopup('<b>🛬 Landing Point</b>');
   }
 
   // Heatmap

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="mn">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tawhiri - Агаарын Бөмбөлөг Таамаглал</title>
+  <title>Tawhiri - Balloon Prediction</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.draw@1.0.4/dist/leaflet.draw.css" />
   <link rel="stylesheet" href="style.css" />
@@ -13,104 +13,104 @@
     <div id="sidebar">
       <div class="sidebar-header">
         <h2>🎈 Tawhiri</h2>
-        <p class="subtitle">Агаарын бөмбөлөг таамаглал</p>
+        <p class="subtitle">High Altitude Balloon Prediction</p>
       </div>
       <nav class="sidebar-nav">
         <button class="nav-btn active" data-page="weather">
-          <span class="nav-icon">🌤</span> Цаг агаар
+          <span class="nav-icon">🌤</span> Weather
         </button>
         <button class="nav-btn" data-page="predict">
-          <span class="nav-icon">🎯</span> Таамаглал
+          <span class="nav-icon">🎯</span> Prediction
         </button>
       </nav>
       <div class="sidebar-content">
         <div id="page-weather" class="page active">
           <div class="section">
-            <h3>Цаг агаар татах</h3>
+            <h3>Download Weather</h3>
             <div class="form-group">
-              <label>Байршлын нэр</label>
-              <input type="text" id="weather-location-name" placeholder="Улаанбаатар" />
+              <label>Location Name</label>
+              <input type="text" id="weather-location-name" placeholder="e.g. Ulaanbaatar" />
             </div>
             <div class="form-row">
               <div class="form-group flex-1">
-                <label>Өргөрөг (Latitude)</label>
+                <label>Latitude</label>
                 <input type="number" id="weather-lat" step="any" placeholder="47.92" />
               </div>
               <div class="form-group flex-1">
-                <label>Уртраг (Longitude)</label>
+                <label>Longitude</label>
                 <input type="number" id="weather-lon" step="any" placeholder="106.92" />
               </div>
             </div>
             <button id="btn-download-weather" class="btn btn-primary" onclick="downloadWeather()">
-              ⬇ Цаг агаар татах
+              ⬇ Download Weather
             </button>
           </div>
           <div class="section">
-            <h3>Татаж авсан өгөгдлүүд</h3>
+            <h3>Downloaded Data</h3>
             <div id="weather-list">
-              <p class="text-muted">Өгөгдөл байхгүй байна.</p>
+              <p class="text-muted">No weather data yet.</p>
             </div>
           </div>
         </div>
         <div id="page-predict" class="page">
           <div class="section">
-            <h3>Агаарын бөмбөлөг таамаглал</h3>
+            <h3>Balloon Prediction</h3>
             <div class="form-group">
-              <label>Цаг агаарын файл сонгох</label>
+              <label>Select Weather File</label>
               <select id="pred-weather-file">
-                <option value="">-- Эхлээд цаг агаар татна уу --</option>
+                <option value="">-- Download weather data first --</option>
               </select>
             </div>
-            <h4>Хөөргөх байршил</h4>
+            <h4>Launch Location</h4>
             <div class="form-row">
               <div class="form-group flex-1">
-                <label>Өргөрөг</label>
-                <input type="number" id="pred-lat" step="any" placeholder="Автомат" />
+                <label>Latitude</label>
+                <input type="number" id="pred-lat" step="any" placeholder="Auto" />
               </div>
               <div class="form-group flex-1">
-                <label>Уртраг</label>
-                <input type="number" id="pred-lon" step="any" placeholder="Автомат" />
+                <label>Longitude</label>
+                <input type="number" id="pred-lon" step="any" placeholder="Auto" />
               </div>
             </div>
-            <h4>Бөмбөлөг параметрүүд</h4>
+            <h4>Balloon Parameters</h4>
             <div class="form-group">
-              <label>Өгсөх хурд (m/s)</label>
+              <label>Ascent Rate (m/s)</label>
               <input type="number" id="pred-ascent-rate" value="5.0" step="0.1" min="0.1" />
             </div>
             <div class="form-group">
-              <label>Тэсрэх өндөр (m)</label>
+              <label>Burst Altitude (m)</label>
               <input type="number" id="pred-burst-alt" value="30000" step="100" min="1000" />
             </div>
             <div class="form-group">
-              <label>Буух хурд (m/s)</label>
+              <label>Descent Rate (m/s)</label>
               <input type="number" id="pred-descent-rate" value="5.0" step="0.1" min="0.1" />
             </div>
-            <h4>Нэмэлт мэдээлэл</h4>
+            <h4>Additional Info</h4>
             <div class="form-row">
               <div class="form-group flex-1">
-                <label>Бөмбөлөг эзэлхүүн (m³)</label>
+                <label>Balloon Volume (m³)</label>
                 <input type="number" id="pred-volume" placeholder="1200" step="100" />
               </div>
               <div class="form-group flex-1">
-                <label>Ачаа масс (kg)</label>
+                <label>Payload Mass (kg)</label>
                 <input type="number" id="pred-payload" placeholder="1.5" step="0.1" />
               </div>
             </div>
             <div class="form-row">
               <div class="form-group flex-1">
-                <label>Бөмбөлөг масс (kg)</label>
+                <label>Balloon Mass (kg)</label>
                 <input type="number" id="pred-balloon-mass" placeholder="0.5" step="0.1" />
               </div>
               <div class="form-group flex-1">
-                <label>Хийн төрөл</label>
+                <label>Gas Type</label>
                 <select id="pred-gas-type">
-                  <option value="helium">Гелий (He)</option>
-                  <option value="hydrogen">Устөрөгч (H₂)</option>
+                  <option value="helium">Helium (He)</option>
+                  <option value="hydrogen">Hydrogen (H₂)</option>
                 </select>
               </div>
             </div>
             <button id="btn-predict" class="btn btn-primary" onclick="runPrediction()">
-              🎯 Байрлал таамаглах
+              🎯 Predict Location
             </button>
             <div id="prediction-status"></div>
           </div>
@@ -123,18 +123,18 @@
     </div>
     <div id="right-panel">
       <div id="weather-detail" class="hidden">
-        <h3>📊 Цаг агаарын мэдээ</h3>
+        <h3>📊 Weather Data</h3>
         <div id="weather-info"></div>
         <div id="weather-table-wrapper">
           <table id="weather-table">
             <thead>
               <tr>
-                <th>Цаг</th>
-                <th>Даралт (hPa)</th>
-                <th>Өндөр (m)</th>
-                <th>Салхи (m/s)</th>
-                <th>Салхи чиг (°)</th>
-                <th>Темп (°C)</th>
+                <th>Time</th>
+                <th>Pressure (hPa)</th>
+                <th>Height (m)</th>
+                <th>Wind (m/s)</th>
+                <th>Dir (°)</th>
+                <th>Temp (°C)</th>
               </tr>
             </thead>
             <tbody id="weather-tbody"></tbody>
@@ -142,7 +142,7 @@
         </div>
       </div>
       <div id="prediction-result" class="hidden">
-        <h3>📋 Таамаглал</h3>
+        <h3>📋 Prediction Results</h3>
         <div id="prediction-info"></div>
         <div id="landing-stats"></div>
       </div>
