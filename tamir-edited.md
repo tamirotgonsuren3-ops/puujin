@@ -53,3 +53,9 @@
 tawhiri-webapp runserver
 # http://localhost:5000/ нээх
 ```
+
+## Cache issue
+Cache-ийг устгахын тулд:
+python -m tawhiri.manager
+гэж ажлуулсны дараа апп-аа ажлуулна.
+tawhiri-webapp runserver
