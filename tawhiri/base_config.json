@@ -1,0 +1,10 @@
+{
+  "launch_latitude": 35.1983,
+  "launch_longitude": 128.0934,
+  "launch_datetime": "2025-07-29T15:00:00Z",
+  "burst_altitude": 30000.0,
+  "ascent_rate": 5.0,
+  "descent_rate": 8.0,
+  "model": "GFS",
+  "model_version": "2025-07-29"
+}

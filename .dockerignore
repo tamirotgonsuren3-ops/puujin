@@ -1,0 +1,20 @@
+__pycache__
+*.pyc
+*.pyo
+venv/
+.venv/
+*.pyd
+*.db
+*.log
+*.zip
+*.tar
+*.tar.gz
+.env
+.git
+.gitignore
+tests/
+data/
+# Docker specific files
+.dockerignore
+Dockerfile
+docker-compose.yml

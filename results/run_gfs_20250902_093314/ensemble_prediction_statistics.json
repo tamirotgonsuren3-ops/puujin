@@ -1,0 +1,21 @@
+{
+  "landing_latitude": {
+    "mean": 36.86243050915432,
+    "std_dev": 0.030795871651056874
+  },
+  "landing_longitude": {
+    "mean": 128.0811121911381,
+    "std_dev": 0.046930729046701175
+  },
+  "flight_duration_seconds": {
+    "mean": 7741.93125,
+    "std_dev": 603.2407375674636
+  },
+  "confidence_ellipse_95": {
+    "center_lat": 36.86243050915432,
+    "center_lon": 128.0811121911381,
+    "major_axis_km": 12.091256578739642,
+    "minor_axis_km": 2.5092021248066283,
+    "angle_deg": 32.56176886055995
+  }
+}

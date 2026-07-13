@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tawhiri - Агаарын Бөмбөлөг Таамаглал</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.draw@1.0.4/dist/leaflet.draw.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <h2>🎈 Tawhiri</h2>
+        <p class="subtitle">Агаарын бөмбөлөг таамаглал</p>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-page="weather">
+          <span class="nav-icon">🌤</span> Цаг агаар
+        </button>
+        <button class="nav-btn" data-page="predict">
+          <span class="nav-icon">🎯</span> Таамаглал
+        </button>
+      </nav>
+      <div class="sidebar-content">
+        <div id="page-weather" class="page active">
+          <div class="section">
+            <h3>Цаг агаар татах</h3>
+            <div class="form-group">
+              <label>Байршлын нэр</label>
+              <input type="text" id="weather-location-name" placeholder="Улаанбаатар" />
+            </div>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Өргөрөг (Latitude)</label>
+                <input type="number" id="weather-lat" step="any" placeholder="47.92" />
+              </div>
+              <div class="form-group flex-1">
+                <label>Уртраг (Longitude)</label>
+                <input type="number" id="weather-lon" step="any" placeholder="106.92" />
+              </div>
+            </div>
+            <button id="btn-download-weather" class="btn btn-primary" onclick="downloadWeather()">
+              ⬇ Цаг агаар татах
+            </button>
+          </div>
+          <div class="section">
+            <h3>Татаж авсан өгөгдлүүд</h3>
+            <div id="weather-list">
+              <p class="text-muted">Өгөгдөл байхгүй байна.</p>
+            </div>
+          </div>
+        </div>
+        <div id="page-predict" class="page">
+          <div class="section">
+            <h3>Агаарын бөмбөлөг таамаглал</h3>
+            <div class="form-group">
+              <label>Цаг агаарын файл сонгох</label>
+              <select id="pred-weather-file">
+                <option value="">-- Эхлээд цаг агаар татна уу --</option>
+              </select>
+            </div>
+            <h4>Хөөргөх байршил</h4>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Өргөрөг</label>
+                <input type="number" id="pred-lat" step="any" placeholder="Автомат" />
+              </div>
+              <div class="form-group flex-1">
+                <label>Уртраг</label>
+                <input type="number" id="pred-lon" step="any" placeholder="Автомат" />
+              </div>
+            </div>
+            <h4>Бөмбөлөг параметрүүд</h4>
+            <div class="form-group">
+              <label>Өгсөх хурд (m/s)</label>
+              <input type="number" id="pred-ascent-rate" value="5.0" step="0.1" min="0.1" />
+            </div>
+            <div class="form-group">
+              <label>Тэсрэх өндөр (m)</label>
+              <input type="number" id="pred-burst-alt" value="30000" step="100" min="1000" />
+            </div>
+            <div class="form-group">
+              <label>Буух хурд (m/s)</label>
+              <input type="number" id="pred-descent-rate" value="5.0" step="0.1" min="0.1" />
+            </div>
+            <h4>Нэмэлт мэдээлэл</h4>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Бөмбөлөг эзэлхүүн (m³)</label>
+                <input type="number" id="pred-volume" placeholder="1200" step="100" />
+              </div>
+              <div class="form-group flex-1">
+                <label>Ачаа масс (kg)</label>
+                <input type="number" id="pred-payload" placeholder="1.5" step="0.1" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Бөмбөлөг масс (kg)</label>
+                <input type="number" id="pred-balloon-mass" placeholder="0.5" step="0.1" />
+              </div>
+              <div class="form-group flex-1">
+                <label>Хийн төрөл</label>
+                <select id="pred-gas-type">
+                  <option value="helium">Гелий (He)</option>
+                  <option value="hydrogen">Устөрөгч (H₂)</option>
+                </select>
+              </div>
+            </div>
+            <button id="btn-predict" class="btn btn-primary" onclick="runPrediction()">
+              🎯 Байрлал таамаглах
+            </button>
+            <div id="prediction-status"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="map-container">
+      <div id="map"></div>
+      <div id="toast-container"></div>
+    </div>
+    <div id="right-panel">
+      <div id="weather-detail" class="hidden">
+        <h3>📊 Цаг агаарын мэдээ</h3>
+        <div id="weather-info"></div>
+        <div id="weather-table-wrapper">
+          <table id="weather-table">
+            <thead>
+              <tr>
+                <th>Цаг</th>
+                <th>Даралт (hPa)</th>
+                <th>Өндөр (m)</th>
+                <th>Салхи (m/s)</th>
+                <th>Салхи чиг (°)</th>
+                <th>Темп (°C)</th>
+              </tr>
+            </thead>
+            <tbody id="weather-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="prediction-result" class="hidden">
+        <h3>📋 Таамаглал</h3>
+        <div id="prediction-info"></div>
+        <div id="landing-stats"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

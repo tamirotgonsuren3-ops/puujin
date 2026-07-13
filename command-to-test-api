@@ -1,0 +1,12 @@
+curl -X POST http://localhost:8000/api/v1/macro_predict \
+  -H "Content-Type: application/json" \
+  -d '{
+    "launch_latitude": 35.19,
+    "launch_longitude": 128.09,
+    "launch_datetime": "2025-07-30T12:00:00Z",
+    "launch_altitude": 50.0,
+    "ascent_rate": 5.0,
+    "descent_rate": 4.0,
+    "burst_altitude": 30000,
+    "model": "gfs"
+  }'

@@ -1,0 +1,4277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2">
+    <Document id="1">
+        <name>Tawhiri Ensemble Prediction Analysis</name>
+        <description>
+Ensemble Prediction Analysis
+Total Simulations: 300
+
+Landing Statistics:
+• Mean Position: 36.863987°, 128.084799°
+• Standard Deviation: ±0.030420°, ±0.049781°
+• Mean Flight Time: 129.6 minutes
+
+95% Confidence Ellipse:
+• Size: 12.58km × 2.51km
+• Orientation: 30.6° from east
+        </description>
+        <Folder id="2">
+            <name>Landing Points</name>
+            <Placemark id="5">
+                <name>Landing 1</name>
+                <description>
+Run 1 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 5.7 m/s  
+• Burst Altitude: 29804 m
+• Flight Duration: 125.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="4">
+                    <coordinates>128.0566950049554,36.856130152568866,466.22715490051064</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="7">
+                <name>Landing 2</name>
+                <description>
+Run 2 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30788 m
+• Flight Duration: 133.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="6">
+                    <coordinates>128.06793035749376,36.865979169764074,491.1381846291208</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="9">
+                <name>Landing 3</name>
+                <description>
+Run 3 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 5.7 m/s  
+• Burst Altitude: 30460 m
+• Flight Duration: 121.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="8">
+                    <coordinates>128.01582036974597,36.833231263063475,461.73127499758704</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="11">
+                <name>Landing 4</name>
+                <description>
+Run 4 Parameters:
+• Ascent Rate: 5.8 m/s
+• Descent Rate: 3.8 m/s  
+• Burst Altitude: 30173 m
+• Flight Duration: 130.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="10">
+                    <coordinates>128.11875589422337,36.8628268885094,639.0447302048956</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="13">
+                <name>Landing 5</name>
+                <description>
+Run 5 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 5.3 m/s  
+• Burst Altitude: 30262 m
+• Flight Duration: 122.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="12">
+                    <coordinates>128.03684516266682,36.83788867868672,323.71985629378594</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="15">
+                <name>Landing 6</name>
+                <description>
+Run 6 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 28950 m
+• Flight Duration: 112.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="14">
+                    <coordinates>128.03608036810928,36.82523717116345,639.680363369127</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="17">
+                <name>Landing 7</name>
+                <description>
+Run 7 Parameters:
+• Ascent Rate: 6.3 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 30315 m
+• Flight Duration: 106.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="16">
+                    <coordinates>127.9707033178066,36.79010246670435,438.2116439806991</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="19">
+                <name>Landing 8</name>
+                <description>
+Run 8 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 3.5 m/s  
+• Burst Altitude: 29146 m
+• Flight Duration: 152.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="18">
+                    <coordinates>128.25884946487793,36.94220488030682,242.67469660896728</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="21">
+                <name>Landing 9</name>
+                <description>
+Run 9 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 29554 m
+• Flight Duration: 118.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="20">
+                    <coordinates>128.036350348918,36.83471645762192,428.47966334304215</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="23">
+                <name>Landing 10</name>
+                <description>
+Run 10 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 29831 m
+• Flight Duration: 127.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="22">
+                    <coordinates>128.0765879261398,36.85961651160791,339.69955791153285</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="25">
+                <name>Landing 11</name>
+                <description>
+Run 11 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 30438 m
+• Flight Duration: 133.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="24">
+                    <coordinates>128.0893570980408,36.867389200365494,234.50398784485787</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="27">
+                <name>Landing 12</name>
+                <description>
+Run 12 Parameters:
+• Ascent Rate: 5.5 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 30239 m
+• Flight Duration: 123.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="26">
+                    <coordinates>128.0516421465233,36.839582939483435,414.62985770188607</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="29">
+                <name>Landing 13</name>
+                <description>
+Run 13 Parameters:
+• Ascent Rate: 4.2 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 30119 m
+• Flight Duration: 140.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="28">
+                    <coordinates>128.11326246252418,36.89921428229672,529.293130743392</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="31">
+                <name>Landing 14</name>
+                <description>
+Run 14 Parameters:
+• Ascent Rate: 5.8 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 30052 m
+• Flight Duration: 115.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="30">
+                    <coordinates>128.01829931014953,36.81843678466576,332.1307232531037</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="33">
+                <name>Landing 15</name>
+                <description>
+Run 15 Parameters:
+• Ascent Rate: 5.8 m/s
+• Descent Rate: 4.0 m/s  
+• Burst Altitude: 29884 m
+• Flight Duration: 126.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="32">
+                    <coordinates>128.1033461228706,36.8540125218646,592.9988452664655</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="35">
+                <name>Landing 16</name>
+                <description>
+Run 16 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 5.3 m/s  
+• Burst Altitude: 30004 m
+• Flight Duration: 121.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="34">
+                    <coordinates>128.04155027302875,36.83896438233209,323.8810471418617</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="37">
+                <name>Landing 17</name>
+                <description>
+Run 17 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 30414 m
+• Flight Duration: 129.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="36">
+                    <coordinates>128.07931419860785,36.854928846502304,398.895686526783</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="39">
+                <name>Landing 18</name>
+                <description>
+Run 18 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 29832 m
+• Flight Duration: 134.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="38">
+                    <coordinates>128.11824626245033,36.881499485949895,591.3380911531426</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="41">
+                <name>Landing 19</name>
+                <description>
+Run 19 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.0 m/s  
+• Burst Altitude: 29314 m
+• Flight Duration: 135.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="40">
+                    <coordinates>128.1642245979043,36.8905628527708,523.0898743159213</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="43">
+                <name>Landing 20</name>
+                <description>
+Run 20 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 4.1 m/s  
+• Burst Altitude: 29795 m
+• Flight Duration: 130.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="42">
+                    <coordinates>128.12282611084407,36.869330237218094,567.1325805002434</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="45">
+                <name>Landing 21</name>
+                <description>
+Run 21 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 29596 m
+• Flight Duration: 128.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="44">
+                    <coordinates>128.0969873746239,36.8631651263898,323.02230621971165</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="47">
+                <name>Landing 22</name>
+                <description>
+Run 22 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 30210 m
+• Flight Duration: 133.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="46">
+                    <coordinates>128.0937589709017,36.87131119537235,378.0459568250874</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="49">
+                <name>Landing 23</name>
+                <description>
+Run 23 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 4.4 m/s  
+• Burst Altitude: 29678 m
+• Flight Duration: 138.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="48">
+                    <coordinates>128.1436013761596,36.89393139168017,276.67788937351486</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="51">
+                <name>Landing 24</name>
+                <description>
+Run 24 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 30079 m
+• Flight Duration: 121.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="50">
+                    <coordinates>128.04411998169417,36.8373567658843,340.85742091566425</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="53">
+                <name>Landing 25</name>
+                <description>
+Run 25 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 29214 m
+• Flight Duration: 121.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="52">
+                    <coordinates>128.07733923912218,36.84644770730692,402.97545976911897</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="55">
+                <name>Landing 26</name>
+                <description>
+Run 26 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 30347 m
+• Flight Duration: 130.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="54">
+                    <coordinates>128.08502474711574,36.860534303799916,401.91822629080843</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="57">
+                <name>Landing 27</name>
+                <description>
+Run 27 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.4 m/s  
+• Burst Altitude: 30334 m
+• Flight Duration: 133.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="56">
+                    <coordinates>128.10375134711455,36.8746463861968,839.7525383625324</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="59">
+                <name>Landing 28</name>
+                <description>
+Run 28 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 30874 m
+• Flight Duration: 130.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="58">
+                    <coordinates>128.04809195557547,36.85645534765205,431.4493192665998</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="61">
+                <name>Landing 29</name>
+                <description>
+Run 29 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 29803 m
+• Flight Duration: 124.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="60">
+                    <coordinates>128.06846490701744,36.85006368966301,559.3062966195996</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="63">
+                <name>Landing 30</name>
+                <description>
+Run 30 Parameters:
+• Ascent Rate: 3.8 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 30007 m
+• Flight Duration: 157.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="62">
+                    <coordinates>128.19791277314957,36.95011516578908,276.29064043632326</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="65">
+                <name>Landing 31</name>
+                <description>
+Run 31 Parameters:
+• Ascent Rate: 6.3 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 30239 m
+• Flight Duration: 106.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="64">
+                    <coordinates>127.97031946265555,36.78978526926098,438.11944462505824</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="67">
+                <name>Landing 32</name>
+                <description>
+Run 32 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.1 m/s  
+• Burst Altitude: 29433 m
+• Flight Duration: 135.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="66">
+                    <coordinates>128.15291104385685,36.88660430373649,440.0949479123264</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="69">
+                <name>Landing 33</name>
+                <description>
+Run 33 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 30320 m
+• Flight Duration: 126.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="68">
+                    <coordinates>128.06137475372552,36.85141148376827,586.4652147385302</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="71">
+                <name>Landing 34</name>
+                <description>
+Run 34 Parameters:
+• Ascent Rate: 5.9 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 29983 m
+• Flight Duration: 116.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="70">
+                    <coordinates>128.04002023233593,36.825550369504334,638.7583570909127</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="73">
+                <name>Landing 35</name>
+                <description>
+Run 35 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 29582 m
+• Flight Duration: 125.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="72">
+                    <coordinates>128.08279079684465,36.85242273166695,333.2999136154483</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="75">
+                <name>Landing 36</name>
+                <description>
+Run 36 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 29762 m
+• Flight Duration: 126.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="74">
+                    <coordinates>128.08397674358352,36.8546944812136,333.1852681618433</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="77">
+                <name>Landing 37</name>
+                <description>
+Run 37 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 29440 m
+• Flight Duration: 133.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="76">
+                    <coordinates>128.1160133377631,36.88693091929668,598.1788817939956</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="79">
+                <name>Landing 38</name>
+                <description>
+Run 38 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 29832 m
+• Flight Duration: 122.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="78">
+                    <coordinates>128.05439702908996,36.8461397989122,642.4795463981095</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="81">
+                <name>Landing 39</name>
+                <description>
+Run 39 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 5.3 m/s  
+• Burst Altitude: 29773 m
+• Flight Duration: 121.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="80">
+                    <coordinates>128.04971861145148,36.84415299620583,606.5321047337884</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="83">
+                <name>Landing 40</name>
+                <description>
+Run 40 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 31187 m
+• Flight Duration: 133.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="82">
+                    <coordinates>128.0587960067255,36.85903189633953,412.8607921242175</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="85">
+                <name>Landing 41</name>
+                <description>
+Run 41 Parameters:
+• Ascent Rate: 5.5 m/s
+• Descent Rate: 5.5 m/s  
+• Burst Altitude: 30044 m
+• Flight Duration: 117.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="84">
+                    <coordinates>128.01841084145568,36.82450857775138,390.00533340037003</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="87">
+                <name>Landing 42</name>
+                <description>
+Run 42 Parameters:
+• Ascent Rate: 4.4 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 30513 m
+• Flight Duration: 146.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="86">
+                    <coordinates>128.1397217255692,36.907470334967094,396.0733595202709</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="89">
+                <name>Landing 43</name>
+                <description>
+Run 43 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 3.6 m/s  
+• Burst Altitude: 29768 m
+• Flight Duration: 138.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="88">
+                    <coordinates>128.1757884308205,36.89143660344024,436.13994267473333</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="91">
+                <name>Landing 44</name>
+                <description>
+Run 44 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 29505 m
+• Flight Duration: 128.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="90">
+                    <coordinates>128.093156130446,36.864205395408895,273.76332831269684</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="93">
+                <name>Landing 45</name>
+                <description>
+Run 45 Parameters:
+• Ascent Rate: 4.2 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 29905 m
+• Flight Duration: 145.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="92">
+                    <coordinates>128.1505899012819,36.91574785511323,299.7045566978976</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="95">
+                <name>Landing 46</name>
+                <description>
+Run 46 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30148 m
+• Flight Duration: 131.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="94">
+                    <coordinates>128.0805675583759,36.86782129515396,458.7619980537499</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="97">
+                <name>Landing 47</name>
+                <description>
+Run 47 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 30624 m
+• Flight Duration: 137.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="96">
+                    <coordinates>128.09751149273967,36.880618600585606,540.7451270969474</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="99">
+                <name>Landing 48</name>
+                <description>
+Run 48 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 29097 m
+• Flight Duration: 124.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="98">
+                    <coordinates>128.09300870830975,36.855860517282395,354.69774865283375</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="101">
+                <name>Landing 49</name>
+                <description>
+Run 49 Parameters:
+• Ascent Rate: 5.6 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30672 m
+• Flight Duration: 120.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="100">
+                    <coordinates>128.02213558262898,36.826696811914395,523.7808728777612</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="103">
+                <name>Landing 50</name>
+                <description>
+Run 50 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 29897 m
+• Flight Duration: 130.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="102">
+                    <coordinates>128.10138533702636,36.86834894645806,520.9167157276211</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="105">
+                <name>Landing 51</name>
+                <description>
+Run 51 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.0 m/s  
+• Burst Altitude: 30692 m
+• Flight Duration: 143.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="104">
+                    <coordinates>128.14074103208594,36.892259388628865,241.14917717675516</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="107">
+                <name>Landing 52</name>
+                <description>
+Run 52 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 29575 m
+• Flight Duration: 124.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="106">
+                    <coordinates>128.07315568164506,36.85339343958853,428.2143370579363</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="109">
+                <name>Landing 53</name>
+                <description>
+Run 53 Parameters:
+• Ascent Rate: 4.2 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30932 m
+• Flight Duration: 147.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="108">
+                    <coordinates>128.1113925275517,36.90507376732278,426.0479731190627</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="111">
+                <name>Landing 54</name>
+                <description>
+Run 54 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 5.5 m/s  
+• Burst Altitude: 29444 m
+• Flight Duration: 131.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="110">
+                    <coordinates>128.09790350163644,36.88034233951817,734.299557181658</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="113">
+                <name>Landing 55</name>
+                <description>
+Run 55 Parameters:
+• Ascent Rate: 5.5 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 29469 m
+• Flight Duration: 119.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="112">
+                    <coordinates>128.05844697261443,36.837121951818084,514.4508374494258</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="115">
+                <name>Landing 56</name>
+                <description>
+Run 56 Parameters:
+• Ascent Rate: 5.6 m/s
+• Descent Rate: 5.3 m/s  
+• Burst Altitude: 30807 m
+• Flight Duration: 119.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="114">
+                    <coordinates>128.00832048951509,36.822691014769546,300.1047389801049</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="117">
+                <name>Landing 57</name>
+                <description>
+Run 57 Parameters:
+• Ascent Rate: 4.6 m/s
+• Descent Rate: 4.3 m/s  
+• Burst Altitude: 29390 m
+• Flight Duration: 139.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="116">
+                    <coordinates>128.16088450944213,36.9001214419565,337.5558250963865</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="119">
+                <name>Landing 58</name>
+                <description>
+Run 58 Parameters:
+• Ascent Rate: 4.6 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 30308 m
+• Flight Duration: 135.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="118">
+                    <coordinates>128.0898847231944,36.87938299016072,412.3972653050589</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="121">
+                <name>Landing 59</name>
+                <description>
+Run 59 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.2 m/s  
+• Burst Altitude: 30151 m
+• Flight Duration: 137.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="120">
+                    <coordinates>128.12767543076475,36.88345279874918,387.18839270724106</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="123">
+                <name>Landing 60</name>
+                <description>
+Run 60 Parameters:
+• Ascent Rate: 4.6 m/s
+• Descent Rate: 4.4 m/s  
+• Burst Altitude: 29546 m
+• Flight Duration: 138.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="122">
+                    <coordinates>128.1495001079844,36.89716644001841,406.1384261014053</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="125">
+                <name>Landing 61</name>
+                <description>
+Run 61 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 5.7 m/s  
+• Burst Altitude: 29812 m
+• Flight Duration: 115.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="124">
+                    <coordinates>128.0145878136804,36.82171275752822,309.58315451147365</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="127">
+                <name>Landing 62</name>
+                <description>
+Run 62 Parameters:
+• Ascent Rate: 5.7 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 29924 m
+• Flight Duration: 112.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="126">
+                    <coordinates>128.0027891471934,36.812631726921445,480.28763894913465</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="129">
+                <name>Landing 63</name>
+                <description>
+Run 63 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30391 m
+• Flight Duration: 126.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="128">
+                    <coordinates>128.05728776342193,36.85062582932674,530.8865925514341</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="131">
+                <name>Landing 64</name>
+                <description>
+Run 64 Parameters:
+• Ascent Rate: 5.6 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 30197 m
+• Flight Duration: 117.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="130">
+                    <coordinates>128.0261092887584,36.82640520733347,526.5362667494263</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="133">
+                <name>Landing 65</name>
+                <description>
+Run 65 Parameters:
+• Ascent Rate: 4.0 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 29701 m
+• Flight Duration: 149.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="132">
+                    <coordinates>128.17901375144206,36.931064613086654,201.3657836623108</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="135">
+                <name>Landing 66</name>
+                <description>
+Run 66 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 6.3 m/s  
+• Burst Altitude: 29740 m
+• Flight Duration: 121.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="134">
+                    <coordinates>128.02961015753198,36.842671809120496,342.5134931753209</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="137">
+                <name>Landing 67</name>
+                <description>
+Run 67 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 5.8 m/s  
+• Burst Altitude: 30652 m
+• Flight Duration: 122.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="136">
+                    <coordinates>128.01107259760326,36.83382531497722,425.6115430223284</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="139">
+                <name>Landing 68</name>
+                <description>
+Run 68 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 30830 m
+• Flight Duration: 128.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="138">
+                    <coordinates>128.04353177105855,36.851636127123,637.7069563521015</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="141">
+                <name>Landing 69</name>
+                <description>
+Run 69 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30300 m
+• Flight Duration: 122.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="140">
+                    <coordinates>128.0420938886422,36.83777613553788,326.2368021179694</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="143">
+                <name>Landing 70</name>
+                <description>
+Run 70 Parameters:
+• Ascent Rate: 4.3 m/s
+• Descent Rate: 5.5 m/s  
+• Burst Altitude: 30360 m
+• Flight Duration: 139.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="142">
+                    <coordinates>128.0937529693628,36.89296603063171,639.2701382672527</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="145">
+                <name>Landing 71</name>
+                <description>
+Run 71 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 29756 m
+• Flight Duration: 127.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="144">
+                    <coordinates>128.07791786481198,36.859736252909,315.25984143176197</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="147">
+                <name>Landing 72</name>
+                <description>
+Run 72 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 30681 m
+• Flight Duration: 134.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="146">
+                    <coordinates>128.07681359408505,36.86917382224305,414.3931710352962</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="149">
+                <name>Landing 73</name>
+                <description>
+Run 73 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 5.9 m/s  
+• Burst Altitude: 30057 m
+• Flight Duration: 123.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="148">
+                    <coordinates>128.0367926579671,36.846742323118825,431.79648743947365</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="151">
+                <name>Landing 74</name>
+                <description>
+Run 74 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 6.3 m/s  
+• Burst Altitude: 30178 m
+• Flight Duration: 114.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="150">
+                    <coordinates>127.99042516638335,36.81697242837649,432.7056472952304</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="153">
+                <name>Landing 75</name>
+                <description>
+Run 75 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 31213 m
+• Flight Duration: 134.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="152">
+                    <coordinates>128.05126030227268,36.8632519543565,503.1331696277532</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="155">
+                <name>Landing 76</name>
+                <description>
+Run 76 Parameters:
+• Ascent Rate: 5.6 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 29461 m
+• Flight Duration: 122.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="154">
+                    <coordinates>128.08259328483055,36.84537123208336,465.3663170130207</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="157">
+                <name>Landing 77</name>
+                <description>
+Run 77 Parameters:
+• Ascent Rate: 4.6 m/s
+• Descent Rate: 5.5 m/s  
+• Burst Altitude: 29565 m
+• Flight Duration: 130.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="156">
+                    <coordinates>128.08564073471925,36.87053976049238,238.22474815486873</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="159">
+                <name>Landing 78</name>
+                <description>
+Run 78 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 29303 m
+• Flight Duration: 127.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="158">
+                    <coordinates>128.1094722919085,36.865068765780094,562.958239359004</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="161">
+                <name>Landing 79</name>
+                <description>
+Run 79 Parameters:
+• Ascent Rate: 4.6 m/s
+• Descent Rate: 4.0 m/s  
+• Burst Altitude: 29842 m
+• Flight Duration: 145.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="160">
+                    <coordinates>128.1785110339597,36.913001585292676,361.528689444672</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="163">
+                <name>Landing 80</name>
+                <description>
+Run 80 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 4.4 m/s  
+• Burst Altitude: 29893 m
+• Flight Duration: 130.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="162">
+                    <coordinates>128.10636828418677,36.86906630090674,699.4446101108365</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="165">
+                <name>Landing 81</name>
+                <description>
+Run 81 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 30170 m
+• Flight Duration: 133.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="164">
+                    <coordinates>128.10344969854276,36.87701089896742,838.0599966212349</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="167">
+                <name>Landing 82</name>
+                <description>
+Run 82 Parameters:
+• Ascent Rate: 5.5 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 30792 m
+• Flight Duration: 125.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="166">
+                    <coordinates>128.04766573221963,36.84151269933933,467.1059698441952</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="169">
+                <name>Landing 83</name>
+                <description>
+Run 83 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30070 m
+• Flight Duration: 128.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="168">
+                    <coordinates>128.07360453154115,36.85887229683041,338.15040382693394</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="171">
+                <name>Landing 84</name>
+                <description>
+Run 84 Parameters:
+• Ascent Rate: 5.7 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 29708 m
+• Flight Duration: 116.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="170">
+                    <coordinates>128.04297334819657,36.827300744817975,536.7246903370383</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="173">
+                <name>Landing 85</name>
+                <description>
+Run 85 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30525 m
+• Flight Duration: 139.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="172">
+                    <coordinates>128.0977346132796,36.88876146336689,614.2088544535616</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="175">
+                <name>Landing 86</name>
+                <description>
+Run 86 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 30225 m
+• Flight Duration: 127.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="174">
+                    <coordinates>128.07592354387953,36.852426271708126,427.5064705372147</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="177">
+                <name>Landing 87</name>
+                <description>
+Run 87 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 5.9 m/s  
+• Burst Altitude: 31210 m
+• Flight Duration: 122.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="176">
+                    <coordinates>127.99147014100296,36.8267104738825,461.5757984673552</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="179">
+                <name>Landing 88</name>
+                <description>
+Run 88 Parameters:
+• Ascent Rate: 5.7 m/s
+• Descent Rate: 4.3 m/s  
+• Burst Altitude: 30086 m
+• Flight Duration: 125.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="178">
+                    <coordinates>128.07954855320858,36.84636886275945,401.4564712243657</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="181">
+                <name>Landing 89</name>
+                <description>
+Run 89 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 29718 m
+• Flight Duration: 126.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="180">
+                    <coordinates>128.06333840102639,36.85864320933236,363.04418879395075</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="183">
+                <name>Landing 90</name>
+                <description>
+Run 90 Parameters:
+• Ascent Rate: 5.8 m/s
+• Descent Rate: 4.3 m/s  
+• Burst Altitude: 30225 m
+• Flight Duration: 125.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="182">
+                    <coordinates>128.08043800064732,36.846120873554334,401.1198706473227</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="185">
+                <name>Landing 91</name>
+                <description>
+Run 91 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 29049 m
+• Flight Duration: 125.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="184">
+                    <coordinates>128.11040756460733,36.86353953720692,542.912262571168</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="187">
+                <name>Landing 92</name>
+                <description>
+Run 92 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 30662 m
+• Flight Duration: 145.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="186">
+                    <coordinates>128.13050511830215,36.90208513826524,314.27466190904664</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="189">
+                <name>Landing 93</name>
+                <description>
+Run 93 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 5.3 m/s  
+• Burst Altitude: 30424 m
+• Flight Duration: 131.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="188">
+                    <coordinates>128.06285518671382,36.864232445101365,425.0667063049082</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="191">
+                <name>Landing 94</name>
+                <description>
+Run 94 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 29902 m
+• Flight Duration: 138.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="190">
+                    <coordinates>128.12290051418432,36.892476502948206,459.31581250292777</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="193">
+                <name>Landing 95</name>
+                <description>
+Run 95 Parameters:
+• Ascent Rate: 4.2 m/s
+• Descent Rate: 4.3 m/s  
+• Burst Altitude: 29092 m
+• Flight Duration: 148.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="192">
+                    <coordinates>128.2152325974324,36.933434133147244,155.60505756828775</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="195">
+                <name>Landing 96</name>
+                <description>
+Run 96 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 5.4 m/s  
+• Burst Altitude: 29109 m
+• Flight Duration: 126.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="194">
+                    <coordinates>128.08869364060914,36.86381945494996,242.93193562390758</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="197">
+                <name>Landing 97</name>
+                <description>
+Run 97 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 29384 m
+• Flight Duration: 116.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="196">
+                    <coordinates>128.035907680766,36.83091317786921,533.1628093497769</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="199">
+                <name>Landing 98</name>
+                <description>
+Run 98 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.2 m/s  
+• Burst Altitude: 29769 m
+• Flight Duration: 135.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="198">
+                    <coordinates>128.133650748986,36.88161376985085,280.0872926361375</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="201">
+                <name>Landing 99</name>
+                <description>
+Run 99 Parameters:
+• Ascent Rate: 5.6 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 29517 m
+• Flight Duration: 120.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="200">
+                    <coordinates>128.0741217760075,36.84204943396025,544.6682156329077</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="203">
+                <name>Landing 100</name>
+                <description>
+Run 100 Parameters:
+• Ascent Rate: 5.5 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 30629 m
+• Flight Duration: 118.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="202">
+                    <coordinates>128.00242208406067,36.82016865480501,260.5234942313898</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="205">
+                <name>Landing 101</name>
+                <description>
+Run 101 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 6.2 m/s  
+• Burst Altitude: 29770 m
+• Flight Duration: 123.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="204">
+                    <coordinates>128.04179670032153,36.852130527179966,572.2601997347774</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="207">
+                <name>Landing 102</name>
+                <description>
+Run 102 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 4.1 m/s  
+• Burst Altitude: 29867 m
+• Flight Duration: 129.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="206">
+                    <coordinates>128.1126454545712,36.86499042384927,693.2118118184202</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="209">
+                <name>Landing 103</name>
+                <description>
+Run 103 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 30274 m
+• Flight Duration: 129.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="208">
+                    <coordinates>128.06500289539423,36.85780400634319,369.4171480054526</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="211">
+                <name>Landing 104</name>
+                <description>
+Run 104 Parameters:
+• Ascent Rate: 5.5 m/s
+• Descent Rate: 5.4 m/s  
+• Burst Altitude: 29945 m
+• Flight Duration: 117.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="210">
+                    <coordinates>128.02555248488554,36.826694051891835,526.1620814705452</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="213">
+                <name>Landing 105</name>
+                <description>
+Run 105 Parameters:
+• Ascent Rate: 4.6 m/s
+• Descent Rate: 3.9 m/s  
+• Burst Altitude: 30066 m
+• Flight Duration: 148.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="212">
+                    <coordinates>128.18989047465146,36.919531386924135,297.44861656048585</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="215">
+                <name>Landing 106</name>
+                <description>
+Run 106 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 30680 m
+• Flight Duration: 126.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="214">
+                    <coordinates>128.0524367428234,36.84628527201121,640.9712624965426</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="217">
+                <name>Landing 107</name>
+                <description>
+Run 107 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 5.4 m/s  
+• Burst Altitude: 30521 m
+• Flight Duration: 124.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="216">
+                    <coordinates>128.03396548595074,36.841249439402425,343.1331069411296</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="219">
+                <name>Landing 108</name>
+                <description>
+Run 108 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 4.0 m/s  
+• Burst Altitude: 29421 m
+• Flight Duration: 134.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="218">
+                    <coordinates>128.1525628753009,36.88426148850145,344.4755272198086</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="221">
+                <name>Landing 109</name>
+                <description>
+Run 109 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 5.8 m/s  
+• Burst Altitude: 29013 m
+• Flight Duration: 114.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="220">
+                    <coordinates>128.0381742296363,36.829770782211334,531.9902623841446</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="223">
+                <name>Landing 110</name>
+                <description>
+Run 110 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 5.9 m/s  
+• Burst Altitude: 29566 m
+• Flight Duration: 119.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="222">
+                    <coordinates>128.03403181953766,36.83656301902729,336.39043236918457</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="225">
+                <name>Landing 111</name>
+                <description>
+Run 111 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 29999 m
+• Flight Duration: 121.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="224">
+                    <coordinates>128.04929036115024,36.84042093046542,478.89341276733524</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="227">
+                <name>Landing 112</name>
+                <description>
+Run 112 Parameters:
+• Ascent Rate: 4.4 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 29404 m
+• Flight Duration: 142.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="226">
+                    <coordinates>128.16611289930435,36.90890897975649,278.5563463958336</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="229">
+                <name>Landing 113</name>
+                <description>
+Run 113 Parameters:
+• Ascent Rate: 3.7 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 30218 m
+• Flight Duration: 159.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="228">
+                    <coordinates>128.1895751240661,36.95276133356095,201.0895774492361</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="231">
+                <name>Landing 114</name>
+                <description>
+Run 114 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 29750 m
+• Flight Duration: 117.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="230">
+                    <coordinates>128.02570177135547,36.828852881516696,452.68671633943177</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="233">
+                <name>Landing 115</name>
+                <description>
+Run 115 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 29866 m
+• Flight Duration: 118.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="232">
+                    <coordinates>128.02642891530712,36.83002936912562,452.5499492323782</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="235">
+                <name>Landing 116</name>
+                <description>
+Run 116 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 5.7 m/s  
+• Burst Altitude: 30172 m
+• Flight Duration: 120.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="234">
+                    <coordinates>128.02418695915063,36.834217337765935,335.57479547380683</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="237">
+                <name>Landing 117</name>
+                <description>
+Run 117 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 30043 m
+• Flight Duration: 127.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="236">
+                    <coordinates>128.0575225425166,36.8587019208496,414.4740317676785</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="239">
+                <name>Landing 118</name>
+                <description>
+Run 118 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 5.5 m/s  
+• Burst Altitude: 31520 m
+• Flight Duration: 122.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="238">
+                    <coordinates>127.99183586134933,36.82256029677637,386.7313495684331</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="241">
+                <name>Landing 119</name>
+                <description>
+Run 119 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 5.5 m/s  
+• Burst Altitude: 30046 m
+• Flight Duration: 124.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="240">
+                    <coordinates>128.04609686552254,36.849514673133676,633.7646870916246</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="243">
+                <name>Landing 120</name>
+                <description>
+Run 120 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 29757 m
+• Flight Duration: 124.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="242">
+                    <coordinates>128.05474875637495,36.8522313564729,537.3609300543865</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="245">
+                <name>Landing 121</name>
+                <description>
+Run 121 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 29509 m
+• Flight Duration: 118.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="244">
+                    <coordinates>128.05246899848603,36.835980664443,431.97015879655544</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="247">
+                <name>Landing 122</name>
+                <description>
+Run 122 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 4.4 m/s  
+• Burst Altitude: 30088 m
+• Flight Duration: 136.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="246">
+                    <coordinates>128.12154263563167,36.88387501302156,603.6354465898276</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="249">
+                <name>Landing 123</name>
+                <description>
+Run 123 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 5.4 m/s  
+• Burst Altitude: 29976 m
+• Flight Duration: 128.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="248">
+                    <coordinates>128.0645814227934,36.85987213121696,362.8299073637256</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="251">
+                <name>Landing 124</name>
+                <description>
+Run 124 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 30201 m
+• Flight Duration: 123.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="250">
+                    <coordinates>128.05464003489556,36.84493993942887,640.5954157760576</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="253">
+                <name>Landing 125</name>
+                <description>
+Run 125 Parameters:
+• Ascent Rate: 5.9 m/s
+• Descent Rate: 5.4 m/s  
+• Burst Altitude: 30646 m
+• Flight Duration: 113.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="252">
+                    <coordinates>127.99208310109515,36.80828621315809,434.47557734148404</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="255">
+                <name>Landing 126</name>
+                <description>
+Run 126 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 5.4 m/s  
+• Burst Altitude: 29473 m
+• Flight Duration: 123.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="254">
+                    <coordinates>128.0653307396819,36.85213640764712,432.1528841377572</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="257">
+                <name>Landing 127</name>
+                <description>
+Run 127 Parameters:
+• Ascent Rate: 5.7 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 29619 m
+• Flight Duration: 120.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="256">
+                    <coordinates>128.07397136299284,36.83996430397842,544.5091857607887</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="259">
+                <name>Landing 128</name>
+                <description>
+Run 128 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 4.2 m/s  
+• Burst Altitude: 30001 m
+• Flight Duration: 145.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="258">
+                    <coordinates>128.1689227242192,36.911626966065896,342.3233834957588</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="261">
+                <name>Landing 129</name>
+                <description>
+Run 129 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30089 m
+• Flight Duration: 124.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="260">
+                    <coordinates>128.05480432635892,36.8473551299822,640.8791028148892</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="263">
+                <name>Landing 130</name>
+                <description>
+Run 130 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 29567 m
+• Flight Duration: 132.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="262">
+                    <coordinates>128.11377565928905,36.88044700000472,606.3683601678804</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="265">
+                <name>Landing 131</name>
+                <description>
+Run 131 Parameters:
+• Ascent Rate: 4.4 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 29580 m
+• Flight Duration: 139.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="264">
+                    <coordinates>128.13399896702134,36.89885327539019,341.3323421953247</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="267">
+                <name>Landing 132</name>
+                <description>
+Run 132 Parameters:
+• Ascent Rate: 4.3 m/s
+• Descent Rate: 5.4 m/s  
+• Burst Altitude: 29373 m
+• Flight Duration: 135.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="266">
+                    <coordinates>128.11823405242566,36.892169651188155,551.2371194446789</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="269">
+                <name>Landing 133</name>
+                <description>
+Run 133 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 29676 m
+• Flight Duration: 128.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="268">
+                    <coordinates>128.08646584998758,36.8605076020708,243.21101020815803</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="271">
+                <name>Landing 134</name>
+                <description>
+Run 134 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30407 m
+• Flight Duration: 123.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="270">
+                    <coordinates>128.04402444340005,36.839583425634686,374.39816239028016</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="273">
+                <name>Landing 135</name>
+                <description>
+Run 135 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 30528 m
+• Flight Duration: 127.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="272">
+                    <coordinates>128.06018721579298,36.850804956382895,534.0739532926249</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="275">
+                <name>Landing 136</name>
+                <description>
+Run 136 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 30336 m
+• Flight Duration: 130.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="274">
+                    <coordinates>128.0779177555156,36.862130739431166,494.6712403655047</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="277">
+                <name>Landing 137</name>
+                <description>
+Run 137 Parameters:
+• Ascent Rate: 4.4 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 30030 m
+• Flight Duration: 141.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="276">
+                    <coordinates>128.12830566683675,36.899605115316746,278.07828735767754</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="279">
+                <name>Landing 138</name>
+                <description>
+Run 138 Parameters:
+• Ascent Rate: 4.3 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 29341 m
+• Flight Duration: 140.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="278">
+                    <coordinates>128.15059360268046,36.90659442726813,396.71614265208893</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="281">
+                <name>Landing 139</name>
+                <description>
+Run 139 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 5.8 m/s  
+• Burst Altitude: 29760 m
+• Flight Duration: 125.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="280">
+                    <coordinates>128.05655549638504,36.8564552073143,413.6617210454316</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="283">
+                <name>Landing 140</name>
+                <description>
+Run 140 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 29846 m
+• Flight Duration: 128.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="282">
+                    <coordinates>128.08930061011964,36.86031209459139,248.0883892527326</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="285">
+                <name>Landing 141</name>
+                <description>
+Run 141 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 31137 m
+• Flight Duration: 142.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="284">
+                    <coordinates>128.08931160474827,36.885804864552654,321.8158742926833</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="287">
+                <name>Landing 142</name>
+                <description>
+Run 142 Parameters:
+• Ascent Rate: 4.3 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 30059 m
+• Flight Duration: 142.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="286">
+                    <coordinates>128.12809278383082,36.902201311839704,341.4235802269188</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="289">
+                <name>Landing 143</name>
+                <description>
+Run 143 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 30025 m
+• Flight Duration: 125.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="288">
+                    <coordinates>128.06771680371025,36.85030058676549,560.2526908257747</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="291">
+                <name>Landing 144</name>
+                <description>
+Run 144 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30753 m
+• Flight Duration: 136.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="290">
+                    <coordinates>128.07849440557797,36.873550477627504,259.20218862878534</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="293">
+                <name>Landing 145</name>
+                <description>
+Run 145 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 29465 m
+• Flight Duration: 127.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="292">
+                    <coordinates>128.09801534952018,36.86529236495478,524.0183306120756</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="295">
+                <name>Landing 146</name>
+                <description>
+Run 146 Parameters:
+• Ascent Rate: 4.6 m/s
+• Descent Rate: 5.3 m/s  
+• Burst Altitude: 29715 m
+• Flight Duration: 132.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="294">
+                    <coordinates>128.093396713912,36.87638782417353,354.05846839533933</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="297">
+                <name>Landing 147</name>
+                <description>
+Run 147 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 30105 m
+• Flight Duration: 132.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="296">
+                    <coordinates>128.100896536115,36.87406060859769,607.0967909333714</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="299">
+                <name>Landing 148</name>
+                <description>
+Run 148 Parameters:
+• Ascent Rate: 4.3 m/s
+• Descent Rate: 4.1 m/s  
+• Burst Altitude: 30111 m
+• Flight Duration: 153.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="298">
+                    <coordinates>128.1984588769442,36.93386223225975,170.61963473149817</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="301">
+                <name>Landing 149</name>
+                <description>
+Run 149 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 30454 m
+• Flight Duration: 128.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="300">
+                    <coordinates>128.07275407351298,36.853055851579654,408.03691772589144</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="303">
+                <name>Landing 150</name>
+                <description>
+Run 150 Parameters:
+• Ascent Rate: 5.5 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 29398 m
+• Flight Duration: 122.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="302">
+                    <coordinates>128.08111965233633,36.84587710103802,403.08437651657385</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="305">
+                <name>Landing 151</name>
+                <description>
+Run 151 Parameters:
+• Ascent Rate: 6.2 m/s
+• Descent Rate: 3.7 m/s  
+• Burst Altitude: 29878 m
+• Flight Duration: 126.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="304">
+                    <coordinates>128.1166154671176,36.85249278307934,624.3161644501282</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="307">
+                <name>Landing 152</name>
+                <description>
+Run 152 Parameters:
+• Ascent Rate: 4.6 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 29440 m
+• Flight Duration: 136.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="306">
+                    <coordinates>128.13475980109246,36.8914888058963,313.15519832602195</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="309">
+                <name>Landing 153</name>
+                <description>
+Run 153 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 5.3 m/s  
+• Burst Altitude: 29825 m
+• Flight Duration: 122.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="308">
+                    <coordinates>128.0500186919485,36.845091872436,602.6008534733211</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="311">
+                <name>Landing 154</name>
+                <description>
+Run 154 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 30130 m
+• Flight Duration: 117.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="310">
+                    <coordinates>128.0145679160124,36.82459636818806,365.53545225969776</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="313">
+                <name>Landing 155</name>
+                <description>
+Run 155 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 29348 m
+• Flight Duration: 125.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="312">
+                    <coordinates>128.08134857566355,36.85742639552684,287.64634059467346</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="315">
+                <name>Landing 156</name>
+                <description>
+Run 156 Parameters:
+• Ascent Rate: 5.7 m/s
+• Descent Rate: 4.4 m/s  
+• Burst Altitude: 30902 m
+• Flight Duration: 126.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="314">
+                    <coordinates>128.0583152497663,36.843645296123164,642.9153859407205</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="317">
+                <name>Landing 157</name>
+                <description>
+Run 157 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 5.3 m/s  
+• Burst Altitude: 30360 m
+• Flight Duration: 130.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="316">
+                    <coordinates>128.06088334432374,36.86173990567336,427.7120934457154</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="319">
+                <name>Landing 158</name>
+                <description>
+Run 158 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 30376 m
+• Flight Duration: 141.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="318">
+                    <coordinates>128.11900839540203,36.89613946216275,317.22213354430704</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="321">
+                <name>Landing 159</name>
+                <description>
+Run 159 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30055 m
+• Flight Duration: 128.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="320">
+                    <coordinates>128.07175418312568,36.85850216519452,357.4765998261515</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="323">
+                <name>Landing 160</name>
+                <description>
+Run 160 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 5.4 m/s  
+• Burst Altitude: 29827 m
+• Flight Duration: 123.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="322">
+                    <coordinates>128.05349367102448,36.84834909536201,527.7780673026009</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="325">
+                <name>Landing 161</name>
+                <description>
+Run 161 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 5.4 m/s  
+• Burst Altitude: 30459 m
+• Flight Duration: 128.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="324">
+                    <coordinates>128.04853950195738,36.85501254807463,571.5348179100242</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="327">
+                <name>Landing 162</name>
+                <description>
+Run 162 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 29594 m
+• Flight Duration: 133.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="326">
+                    <coordinates>128.11843738694864,36.88372814390681,592.4771169592145</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="329">
+                <name>Landing 163</name>
+                <description>
+Run 163 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 29883 m
+• Flight Duration: 127.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="328">
+                    <coordinates>128.08008536275196,36.856442058800496,310.7316127056206</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="331">
+                <name>Landing 164</name>
+                <description>
+Run 164 Parameters:
+• Ascent Rate: 5.9 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 30230 m
+• Flight Duration: 117.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="330">
+                    <coordinates>128.0298017221018,36.8227495300835,500.832725785162</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="333">
+                <name>Landing 165</name>
+                <description>
+Run 165 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 30437 m
+• Flight Duration: 128.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="332">
+                    <coordinates>128.0714665763402,36.853600596485165,407.1966018449659</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="335">
+                <name>Landing 166</name>
+                <description>
+Run 166 Parameters:
+• Ascent Rate: 4.3 m/s
+• Descent Rate: 4.3 m/s  
+• Burst Altitude: 29853 m
+• Flight Duration: 147.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="334">
+                    <coordinates>128.17387065494347,36.919647842485546,353.70486726671857</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="337">
+                <name>Landing 167</name>
+                <description>
+Run 167 Parameters:
+• Ascent Rate: 4.2 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 30380 m
+• Flight Duration: 147.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="336">
+                    <coordinates>128.1422860698209,36.914199406632086,344.42126038699195</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="339">
+                <name>Landing 168</name>
+                <description>
+Run 168 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 5.9 m/s  
+• Burst Altitude: 30240 m
+• Flight Duration: 118.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="338">
+                    <coordinates>128.0092619404311,36.82681959183092,288.6921814993766</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="341">
+                <name>Landing 169</name>
+                <description>
+Run 169 Parameters:
+• Ascent Rate: 4.0 m/s
+• Descent Rate: 4.3 m/s  
+• Burst Altitude: 31015 m
+• Flight Duration: 160.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="340">
+                    <coordinates>128.18172334697343,36.94247554571275,249.57939617595332</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="343">
+                <name>Landing 170</name>
+                <description>
+Run 170 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 30342 m
+• Flight Duration: 124.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="342">
+                    <coordinates>128.0520803808984,36.84498727687288,620.6094037715127</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="345">
+                <name>Landing 171</name>
+                <description>
+Run 171 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 29984 m
+• Flight Duration: 124.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="344">
+                    <coordinates>128.046421471965,36.850759335568355,635.7888756599137</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="347">
+                <name>Landing 172</name>
+                <description>
+Run 172 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 5.5 m/s  
+• Burst Altitude: 30961 m
+• Flight Duration: 127.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="346">
+                    <coordinates>128.0270658710551,36.844522573012455,462.3894580353388</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="349">
+                <name>Landing 173</name>
+                <description>
+Run 173 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 5.4 m/s  
+• Burst Altitude: 30669 m
+• Flight Duration: 132.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="348">
+                    <coordinates>128.05596674348564,36.863576245474235,408.55885908896926</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="351">
+                <name>Landing 174</name>
+                <description>
+Run 174 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30855 m
+• Flight Duration: 126.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="350">
+                    <coordinates>128.03831040826952,36.84034816147997,330.628175691289</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="353">
+                <name>Landing 175</name>
+                <description>
+Run 175 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 4.4 m/s  
+• Burst Altitude: 29683 m
+• Flight Duration: 127.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="352">
+                    <coordinates>128.10118189045278,36.85930828776887,492.0600147652659</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="355">
+                <name>Landing 176</name>
+                <description>
+Run 176 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 29916 m
+• Flight Duration: 130.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="354">
+                    <coordinates>128.10132162565432,36.86612578563859,522.6016530143177</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="357">
+                <name>Landing 177</name>
+                <description>
+Run 177 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 29132 m
+• Flight Duration: 131.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="356">
+                    <coordinates>128.13450939692805,36.87877645710974,312.96358846667613</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="359">
+                <name>Landing 178</name>
+                <description>
+Run 178 Parameters:
+• Ascent Rate: 5.6 m/s
+• Descent Rate: 5.8 m/s  
+• Burst Altitude: 29769 m
+• Flight Duration: 111.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="358">
+                    <coordinates>128.00076355373966,36.811634957891044,433.79597990421905</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="361">
+                <name>Landing 179</name>
+                <description>
+Run 179 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 4.4 m/s  
+• Burst Altitude: 28988 m
+• Flight Duration: 131.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="360">
+                    <coordinates>128.1425697846451,36.8811802551663,587.1555877829832</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="363">
+                <name>Landing 180</name>
+                <description>
+Run 180 Parameters:
+• Ascent Rate: 5.6 m/s
+• Descent Rate: 5.8 m/s  
+• Burst Altitude: 29870 m
+• Flight Duration: 112.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="362">
+                    <coordinates>128.00240806393015,36.8144046812182,477.19507000710723</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="365">
+                <name>Landing 181</name>
+                <description>
+Run 181 Parameters:
+• Ascent Rate: 4.4 m/s
+• Descent Rate: 4.3 m/s  
+• Burst Altitude: 28708 m
+• Flight Duration: 142.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="364">
+                    <coordinates>128.2070332821948,36.9195533131918,309.17754237730225</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="367">
+                <name>Landing 182</name>
+                <description>
+Run 182 Parameters:
+• Ascent Rate: 5.7 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 30391 m
+• Flight Duration: 123.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="366">
+                    <coordinates>128.05586718164722,36.83819649211403,431.12258068660424</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="369">
+                <name>Landing 183</name>
+                <description>
+Run 183 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 30312 m
+• Flight Duration: 122.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="368">
+                    <coordinates>128.0383255921636,36.8365539284845,322.79403777296244</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="371">
+                <name>Landing 184</name>
+                <description>
+Run 184 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 5.5 m/s  
+• Burst Altitude: 30211 m
+• Flight Duration: 129.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="370">
+                    <coordinates>128.05687581154424,36.86023581360429,413.3164441337302</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="373">
+                <name>Landing 185</name>
+                <description>
+Run 185 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 3.9 m/s  
+• Burst Altitude: 30621 m
+• Flight Duration: 141.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="372">
+                    <coordinates>128.14140610971015,36.88825623416735,339.391377924655</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="375">
+                <name>Landing 186</name>
+                <description>
+Run 186 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 5.3 m/s  
+• Burst Altitude: 29268 m
+• Flight Duration: 118.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="374">
+                    <coordinates>128.0520905131399,36.8371966251352,393.9543511591788</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="377">
+                <name>Landing 187</name>
+                <description>
+Run 187 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 30764 m
+• Flight Duration: 129.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="376">
+                    <coordinates>128.05130365570506,36.85621744966912,569.1879615530645</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="379">
+                <name>Landing 188</name>
+                <description>
+Run 188 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 5.4 m/s  
+• Burst Altitude: 29873 m
+• Flight Duration: 119.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="378">
+                    <coordinates>128.03691367549857,36.835346638513414,426.2864276769167</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="381">
+                <name>Landing 189</name>
+                <description>
+Run 189 Parameters:
+• Ascent Rate: 5.6 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 29726 m
+• Flight Duration: 120.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="380">
+                    <coordinates>128.06096579029452,36.8384154983797,516.5145967448648</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="383">
+                <name>Landing 190</name>
+                <description>
+Run 190 Parameters:
+• Ascent Rate: 4.2 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 29682 m
+• Flight Duration: 145.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="382">
+                    <coordinates>128.16730810572668,36.91888512360955,361.7909386583866</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="385">
+                <name>Landing 191</name>
+                <description>
+Run 191 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 5.5 m/s  
+• Burst Altitude: 29277 m
+• Flight Duration: 124.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="384">
+                    <coordinates>128.07387402823633,36.857214180057184,341.4839256308336</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="387">
+                <name>Landing 192</name>
+                <description>
+Run 192 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 4.3 m/s  
+• Burst Altitude: 29236 m
+• Flight Duration: 127.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="386">
+                    <coordinates>128.12079639163892,36.867492575026326,711.9770912847065</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="389">
+                <name>Landing 193</name>
+                <description>
+Run 193 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 4.2 m/s  
+• Burst Altitude: 29951 m
+• Flight Duration: 129.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="388">
+                    <coordinates>128.11040158654717,36.86523169290396,633.9980284269482</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="391">
+                <name>Landing 194</name>
+                <description>
+Run 194 Parameters:
+• Ascent Rate: 4.0 m/s
+• Descent Rate: 4.4 m/s  
+• Burst Altitude: 30345 m
+• Flight Duration: 158.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="390">
+                    <coordinates>128.19667965277304,36.94668526859648,284.2770720057629</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="393">
+                <name>Landing 195</name>
+                <description>
+Run 195 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 29484 m
+• Flight Duration: 129.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="392">
+                    <coordinates>128.1086470735232,36.870130576212674,697.224088138043</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="395">
+                <name>Landing 196</name>
+                <description>
+Run 196 Parameters:
+• Ascent Rate: 5.7 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 28737 m
+• Flight Duration: 117.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="394">
+                    <coordinates>128.08767016083974,36.83989526113017,504.7947926396539</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="397">
+                <name>Landing 197</name>
+                <description>
+Run 197 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30441 m
+• Flight Duration: 124.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="396">
+                    <coordinates>128.0437410754005,36.84144843244612,429.71776946736446</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="399">
+                <name>Landing 198</name>
+                <description>
+Run 198 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 29866 m
+• Flight Duration: 125.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="398">
+                    <coordinates>128.07322254947454,36.852885279839235,429.15437084948667</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="401">
+                <name>Landing 199</name>
+                <description>
+Run 199 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 29277 m
+• Flight Duration: 125.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="400">
+                    <coordinates>128.09969016344118,36.858884092226354,490.621551939037</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="403">
+                <name>Landing 200</name>
+                <description>
+Run 200 Parameters:
+• Ascent Rate: 5.9 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 29231 m
+• Flight Duration: 110.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="402">
+                    <coordinates>128.02499949496075,36.8122576802312,384.01615208842634</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="405">
+                <name>Landing 201</name>
+                <description>
+Run 201 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 5.4 m/s  
+• Burst Altitude: 30618 m
+• Flight Duration: 123.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="404">
+                    <coordinates>128.0278507879789,36.83774460832674,308.56132607770536</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="407">
+                <name>Landing 202</name>
+                <description>
+Run 202 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 6.1 m/s  
+• Burst Altitude: 30040 m
+• Flight Duration: 114.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="406">
+                    <coordinates>127.99680083202783,36.817214534124474,355.4509824886612</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="409">
+                <name>Landing 203</name>
+                <description>
+Run 203 Parameters:
+• Ascent Rate: 4.3 m/s
+• Descent Rate: 4.4 m/s  
+• Burst Altitude: 29858 m
+• Flight Duration: 146.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="408">
+                    <coordinates>128.16673970017894,36.916164494203684,306.16164980787784</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="411">
+                <name>Landing 204</name>
+                <description>
+Run 204 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 29685 m
+• Flight Duration: 133.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="410">
+                    <coordinates>128.1184096251194,36.88132728819065,592.2190510847645</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="413">
+                <name>Landing 205</name>
+                <description>
+Run 205 Parameters:
+• Ascent Rate: 4.2 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 28839 m
+• Flight Duration: 136.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="412">
+                    <coordinates>128.14791903534058,36.90002232619648,305.7732916781361</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="415">
+                <name>Landing 206</name>
+                <description>
+Run 206 Parameters:
+• Ascent Rate: 4.4 m/s
+• Descent Rate: 4.3 m/s  
+• Burst Altitude: 29464 m
+• Flight Duration: 144.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="414">
+                    <coordinates>128.17889222557824,36.91597404261216,341.7329255445854</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="417">
+                <name>Landing 207</name>
+                <description>
+Run 207 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 29920 m
+• Flight Duration: 126.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="416">
+                    <coordinates>128.06675700342032,36.8540745465415,434.698285326672</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="419">
+                <name>Landing 208</name>
+                <description>
+Run 208 Parameters:
+• Ascent Rate: 4.4 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 29491 m
+• Flight Duration: 136.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="418">
+                    <coordinates>128.1222057481714,36.892646824772974,374.49680963776666</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="421">
+                <name>Landing 209</name>
+                <description>
+Run 209 Parameters:
+• Ascent Rate: 4.3 m/s
+• Descent Rate: 5.4 m/s  
+• Burst Altitude: 29859 m
+• Flight Duration: 136.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="420">
+                    <coordinates>128.1045485464369,36.89262642109689,805.5176905134</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="423">
+                <name>Landing 210</name>
+                <description>
+Run 210 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30509 m
+• Flight Duration: 135.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="422">
+                    <coordinates>128.0843903208369,36.87438371884252,206.71939827798738</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="425">
+                <name>Landing 211</name>
+                <description>
+Run 211 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 29983 m
+• Flight Duration: 130.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="424">
+                    <coordinates>128.0993060792798,36.86707538854317,521.3594157671657</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="427">
+                <name>Landing 212</name>
+                <description>
+Run 212 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 29547 m
+• Flight Duration: 133.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="426">
+                    <coordinates>128.12490190240135,36.88160043860124,516.9626532506193</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="429">
+                <name>Landing 213</name>
+                <description>
+Run 213 Parameters:
+• Ascent Rate: 5.5 m/s
+• Descent Rate: 5.5 m/s  
+• Burst Altitude: 28971 m
+• Flight Duration: 112.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="428">
+                    <coordinates>128.0360840134338,36.82403425541666,640.2599504734367</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="431">
+                <name>Landing 214</name>
+                <description>
+Run 214 Parameters:
+• Ascent Rate: 3.9 m/s
+• Descent Rate: 4.4 m/s  
+• Burst Altitude: 29193 m
+• Flight Duration: 154.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="430">
+                    <coordinates>128.23164415624169,36.9514846634887,180.04019615558235</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="433">
+                <name>Landing 215</name>
+                <description>
+Run 215 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 6.1 m/s  
+• Burst Altitude: 29357 m
+• Flight Duration: 121.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="432">
+                    <coordinates>128.0492858875801,36.85077025056988,592.4121191170673</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="435">
+                <name>Landing 216</name>
+                <description>
+Run 216 Parameters:
+• Ascent Rate: 4.3 m/s
+• Descent Rate: 5.8 m/s  
+• Burst Altitude: 30449 m
+• Flight Duration: 139.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="434">
+                    <coordinates>128.07960313967163,36.88686036914475,172.74638103405255</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="437">
+                <name>Landing 217</name>
+                <description>
+Run 217 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.3 m/s  
+• Burst Altitude: 30080 m
+• Flight Duration: 135.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="436">
+                    <coordinates>128.12138656544295,36.8802094216897,413.611101198966</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="439">
+                <name>Landing 218</name>
+                <description>
+Run 218 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 4.1 m/s  
+• Burst Altitude: 29547 m
+• Flight Duration: 138.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="438">
+                    <coordinates>128.16003836544485,36.894521574031955,383.95619550897356</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="441">
+                <name>Landing 219</name>
+                <description>
+Run 219 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.0 m/s  
+• Burst Altitude: 29843 m
+• Flight Duration: 138.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="440">
+                    <coordinates>128.15567793726086,36.89319355425556,541.0085055018544</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="443">
+                <name>Landing 220</name>
+                <description>
+Run 220 Parameters:
+• Ascent Rate: 3.9 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 29543 m
+• Flight Duration: 152.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="442">
+                    <coordinates>128.19491486955292,36.94162063137122,294.43426431461126</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="445">
+                <name>Landing 221</name>
+                <description>
+Run 221 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 29935 m
+• Flight Duration: 132.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="444">
+                    <coordinates>128.09215475047506,36.873787778142585,353.70961901768754</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="447">
+                <name>Landing 222</name>
+                <description>
+Run 222 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 29500 m
+• Flight Duration: 121.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="446">
+                    <coordinates>128.06601439581394,36.84558651745039,487.01771217972305</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="449">
+                <name>Landing 223</name>
+                <description>
+Run 223 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 30003 m
+• Flight Duration: 131.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="448">
+                    <coordinates>128.098335456056,36.871464990613454,586.5050543953731</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="451">
+                <name>Landing 224</name>
+                <description>
+Run 224 Parameters:
+• Ascent Rate: 5.6 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 30379 m
+• Flight Duration: 118.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="450">
+                    <coordinates>128.02130335711112,36.825112404919615,525.5800838638578</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="453">
+                <name>Landing 225</name>
+                <description>
+Run 225 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.3 m/s  
+• Burst Altitude: 30041 m
+• Flight Duration: 135.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="452">
+                    <coordinates>128.12121175542273,36.87868755326918,410.34036702426965</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="455">
+                <name>Landing 226</name>
+                <description>
+Run 226 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 30103 m
+• Flight Duration: 136.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="454">
+                    <coordinates>128.10905281931298,36.88920796760316,889.864960713834</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="457">
+                <name>Landing 227</name>
+                <description>
+Run 227 Parameters:
+• Ascent Rate: 4.6 m/s
+• Descent Rate: 5.7 m/s  
+• Burst Altitude: 30295 m
+• Flight Duration: 131.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="456">
+                    <coordinates>128.0595922594335,36.86723144232016,570.0224317225939</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="459">
+                <name>Landing 228</name>
+                <description>
+Run 228 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 31444 m
+• Flight Duration: 129.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="458">
+                    <coordinates>128.03721642731358,36.84385563254434,430.92740486134414</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="461">
+                <name>Landing 229</name>
+                <description>
+Run 229 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 30308 m
+• Flight Duration: 135.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="460">
+                    <coordinates>128.10985483875936,36.88089993662309,786.0910962312922</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="463">
+                <name>Landing 230</name>
+                <description>
+Run 230 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 3.8 m/s  
+• Burst Altitude: 30187 m
+• Flight Duration: 149.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="462">
+                    <coordinates>128.1921555759061,36.919439746811236,296.9950722515041</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="465">
+                <name>Landing 231</name>
+                <description>
+Run 231 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 29111 m
+• Flight Duration: 125.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="464">
+                    <coordinates>128.09161107084648,36.86022571202649,315.0345868388523</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="467">
+                <name>Landing 232</name>
+                <description>
+Run 232 Parameters:
+• Ascent Rate: 5.5 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 29994 m
+• Flight Duration: 121.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="466">
+                    <coordinates>128.05626469704382,36.839308059614844,456.8003313374933</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="469">
+                <name>Landing 233</name>
+                <description>
+Run 233 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 5.5 m/s  
+• Burst Altitude: 29617 m
+• Flight Duration: 121.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="468">
+                    <coordinates>128.04935000034766,36.843750649693135,573.4807327850446</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="471">
+                <name>Landing 234</name>
+                <description>
+Run 234 Parameters:
+• Ascent Rate: 5.5 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 30379 m
+• Flight Duration: 123.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="470">
+                    <coordinates>128.05268909011602,36.839489500805996,431.3181583191259</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="473">
+                <name>Landing 235</name>
+                <description>
+Run 235 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 5.8 m/s  
+• Burst Altitude: 29571 m
+• Flight Duration: 121.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="472">
+                    <coordinates>128.04635297979559,36.846509118504265,601.2024384599762</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="475">
+                <name>Landing 236</name>
+                <description>
+Run 236 Parameters:
+• Ascent Rate: 4.6 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 30382 m
+• Flight Duration: 136.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="474">
+                    <coordinates>128.10432651480536,36.886322038724344,918.8654349580133</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="477">
+                <name>Landing 237</name>
+                <description>
+Run 237 Parameters:
+• Ascent Rate: 4.2 m/s
+• Descent Rate: 6.3 m/s  
+• Burst Altitude: 30722 m
+• Flight Duration: 137.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="476">
+                    <coordinates>128.05343950787147,36.88107231747252,586.5943737873073</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="479">
+                <name>Landing 238</name>
+                <description>
+Run 238 Parameters:
+• Ascent Rate: 6.2 m/s
+• Descent Rate: 4.2 m/s  
+• Burst Altitude: 28824 m
+• Flight Duration: 117.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="478">
+                    <coordinates>128.09635775980018,36.835657073335646,322.3775844994443</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="481">
+                <name>Landing 239</name>
+                <description>
+Run 239 Parameters:
+• Ascent Rate: 4.6 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 29855 m
+• Flight Duration: 132.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="480">
+                    <coordinates>128.08890425010438,36.87317547247082,272.7203919384591</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="483">
+                <name>Landing 240</name>
+                <description>
+Run 240 Parameters:
+• Ascent Rate: 5.6 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 30280 m
+• Flight Duration: 123.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="482">
+                    <coordinates>128.06131699536655,36.84196968214677,565.9599329420715</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="485">
+                <name>Landing 241</name>
+                <description>
+Run 241 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 4.6 m/s  
+• Burst Altitude: 30438 m
+• Flight Duration: 133.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="484">
+                    <coordinates>128.08992955451907,36.86682557338715,323.33113833033354</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="487">
+                <name>Landing 242</name>
+                <description>
+Run 242 Parameters:
+• Ascent Rate: 5.8 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30173 m
+• Flight Duration: 116.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="486">
+                    <coordinates>128.02650128603335,36.821007452667025,442.1464603457589</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="489">
+                <name>Landing 243</name>
+                <description>
+Run 243 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 28865 m
+• Flight Duration: 126.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="488">
+                    <coordinates>128.11000243388662,36.871790945775956,698.0512551578681</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="491">
+                <name>Landing 244</name>
+                <description>
+Run 244 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 30267 m
+• Flight Duration: 133.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="490">
+                    <coordinates>128.1024602452996,36.87596367447859,838.6059933980072</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="493">
+                <name>Landing 245</name>
+                <description>
+Run 245 Parameters:
+• Ascent Rate: 5.5 m/s
+• Descent Rate: 5.3 m/s  
+• Burst Altitude: 29870 m
+• Flight Duration: 117.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="492">
+                    <coordinates>128.03197533245338,36.82856955973116,472.0846161060473</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="495">
+                <name>Landing 246</name>
+                <description>
+Run 246 Parameters:
+• Ascent Rate: 5.7 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 30211 m
+• Flight Duration: 122.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="494">
+                    <coordinates>128.06168779914864,36.84054349813121,564.4160983136877</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="497">
+                <name>Landing 247</name>
+                <description>
+Run 247 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30017 m
+• Flight Duration: 123.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="496">
+                    <coordinates>128.05919617948265,36.847575491515464,676.0736576856564</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="499">
+                <name>Landing 248</name>
+                <description>
+Run 248 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 30504 m
+• Flight Duration: 129.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="498">
+                    <coordinates>128.0793052193925,36.856159991697474,400.8770502375067</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="501">
+                <name>Landing 249</name>
+                <description>
+Run 249 Parameters:
+• Ascent Rate: 4.0 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 30085 m
+• Flight Duration: 153.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="500">
+                    <coordinates>128.18085771756796,36.93764415529484,258.68037106125485</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="503">
+                <name>Landing 250</name>
+                <description>
+Run 250 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 29439 m
+• Flight Duration: 127.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="502">
+                    <coordinates>128.09878413228364,36.86169259413602,356.60270012694264</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="505">
+                <name>Landing 251</name>
+                <description>
+Run 251 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 29919 m
+• Flight Duration: 134.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="504">
+                    <coordinates>128.11106965222842,36.88061507441893,607.5168046304946</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="507">
+                <name>Landing 252</name>
+                <description>
+Run 252 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 29666 m
+• Flight Duration: 124.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="506">
+                    <coordinates>128.0730451969283,36.851139259219444,475.6144977024082</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="509">
+                <name>Landing 253</name>
+                <description>
+Run 253 Parameters:
+• Ascent Rate: 5.4 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 28672 m
+• Flight Duration: 115.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="508">
+                    <coordinates>128.0646004540123,36.83347043008457,477.3924695374493</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="511">
+                <name>Landing 254</name>
+                <description>
+Run 254 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 28605 m
+• Flight Duration: 129.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="510">
+                    <coordinates>128.13958578573926,36.87950618391494,531.7787900404801</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="513">
+                <name>Landing 255</name>
+                <description>
+Run 255 Parameters:
+• Ascent Rate: 5.8 m/s
+• Descent Rate: 4.2 m/s  
+• Burst Altitude: 29951 m
+• Flight Duration: 124.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="512">
+                    <coordinates>128.08593755681602,36.84505615492844,427.4799284364651</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="515">
+                <name>Landing 256</name>
+                <description>
+Run 256 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 5.8 m/s  
+• Burst Altitude: 29573 m
+• Flight Duration: 123.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="514">
+                    <coordinates>128.05521655867508,36.853239164822355,539.6351276367767</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="517">
+                <name>Landing 257</name>
+                <description>
+Run 257 Parameters:
+• Ascent Rate: 4.9 m/s
+• Descent Rate: 4.1 m/s  
+• Burst Altitude: 29915 m
+• Flight Duration: 139.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="516">
+                    <coordinates>128.1497648623949,36.893656699626,432.14482822209806</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="519">
+                <name>Landing 258</name>
+                <description>
+Run 258 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 30280 m
+• Flight Duration: 134.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="518">
+                    <coordinates>128.09542205807097,36.87757784995555,539.5480433414289</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="521">
+                <name>Landing 259</name>
+                <description>
+Run 259 Parameters:
+• Ascent Rate: 5.6 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30079 m
+• Flight Duration: 118.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="520">
+                    <coordinates>128.03610789511183,36.829045637220275,534.0528337844053</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="523">
+                <name>Landing 260</name>
+                <description>
+Run 260 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 29751 m
+• Flight Duration: 131.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="522">
+                    <coordinates>128.10210010710975,36.876003601138315,630.3783282122286</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="525">
+                <name>Landing 261</name>
+                <description>
+Run 261 Parameters:
+• Ascent Rate: 4.3 m/s
+• Descent Rate: 5.3 m/s  
+• Burst Altitude: 28896 m
+• Flight Duration: 135.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="524">
+                    <coordinates>128.14121834306917,36.8973370493988,277.5090189687433</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="527">
+                <name>Landing 262</name>
+                <description>
+Run 262 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 29978 m
+• Flight Duration: 128.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="526">
+                    <coordinates>128.08379838050035,36.86092985529095,402.5456315942379</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="529">
+                <name>Landing 263</name>
+                <description>
+Run 263 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 30331 m
+• Flight Duration: 137.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="528">
+                    <coordinates>128.10269201069627,36.888724420944676,916.1798025477801</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="531">
+                <name>Landing 264</name>
+                <description>
+Run 264 Parameters:
+• Ascent Rate: 4.3 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 29432 m
+• Flight Duration: 140.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="530">
+                    <coordinates>128.1508769465757,36.90724033341879,397.92065430521274</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="533">
+                <name>Landing 265</name>
+                <description>
+Run 265 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 5.3 m/s  
+• Burst Altitude: 30279 m
+• Flight Duration: 135.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="532">
+                    <coordinates>128.08381277584542,36.87815048665185,217.0904944723647</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="535">
+                <name>Landing 266</name>
+                <description>
+Run 266 Parameters:
+• Ascent Rate: 5.7 m/s
+• Descent Rate: 5.7 m/s  
+• Burst Altitude: 31078 m
+• Flight Duration: 114.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="534">
+                    <coordinates>127.97591342196307,36.80846398696746,648.8098415578677</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="537">
+                <name>Landing 267</name>
+                <description>
+Run 267 Parameters:
+• Ascent Rate: 5.5 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30236 m
+• Flight Duration: 120.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="536">
+                    <coordinates>128.03670773417164,36.83196326738123,428.5958095752259</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="539">
+                <name>Landing 268</name>
+                <description>
+Run 268 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 30796 m
+• Flight Duration: 136.3 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="538">
+                    <coordinates>128.0814882839345,36.87166469992841,246.89561497327466</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="541">
+                <name>Landing 269</name>
+                <description>
+Run 269 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30390 m
+• Flight Duration: 123.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="540">
+                    <coordinates>128.0438882071421,36.841073909316364,466.8098164754486</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="543">
+                <name>Landing 270</name>
+                <description>
+Run 270 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30121 m
+• Flight Duration: 131.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="542">
+                    <coordinates>128.0839223403212,36.86828500628115,325.6316917060881</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="545">
+                <name>Landing 271</name>
+                <description>
+Run 271 Parameters:
+• Ascent Rate: 5.5 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 29624 m
+• Flight Duration: 118.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="544">
+                    <coordinates>128.0489252891561,36.83347848535149,421.84388644518896</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="547">
+                <name>Landing 272</name>
+                <description>
+Run 272 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 30905 m
+• Flight Duration: 139.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="546">
+                    <coordinates>128.08038842143128,36.88062477275574,192.43967490569116</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="549">
+                <name>Landing 273</name>
+                <description>
+Run 273 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 29734 m
+• Flight Duration: 131.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="548">
+                    <coordinates>128.09481319003714,36.873299198136344,443.4169754438686</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="551">
+                <name>Landing 274</name>
+                <description>
+Run 274 Parameters:
+• Ascent Rate: 5.7 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 29626 m
+• Flight Duration: 119.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="550">
+                    <coordinates>128.0593153626387,36.8352790043722,426.3680659972747</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="553">
+                <name>Landing 275</name>
+                <description>
+Run 275 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 29915 m
+• Flight Duration: 140.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="552">
+                    <coordinates>128.1338631163959,36.89739537094542,216.42211992402088</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="555">
+                <name>Landing 276</name>
+                <description>
+Run 276 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 30444 m
+• Flight Duration: 136.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="554">
+                    <coordinates>128.0949178466488,36.880021210849925,540.7383509594273</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="557">
+                <name>Landing 277</name>
+                <description>
+Run 277 Parameters:
+• Ascent Rate: 5.8 m/s
+• Descent Rate: 4.3 m/s  
+• Burst Altitude: 30159 m
+• Flight Duration: 123.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="556">
+                    <coordinates>128.07323592677255,36.84223383138966,545.3237172131041</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="559">
+                <name>Landing 278</name>
+                <description>
+Run 278 Parameters:
+• Ascent Rate: 6.2 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 30325 m
+• Flight Duration: 116.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="558">
+                    <coordinates>128.03418711215855,36.81941854734518,621.6938173775222</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="561">
+                <name>Landing 279</name>
+                <description>
+Run 279 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 4.4 m/s  
+• Burst Altitude: 29884 m
+• Flight Duration: 131.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="560">
+                    <coordinates>128.11083301764134,36.87219040128792,761.3494479530048</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="563">
+                <name>Landing 280</name>
+                <description>
+Run 280 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 30167 m
+• Flight Duration: 128.2 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="562">
+                    <coordinates>128.06379145499113,36.8568943346499,362.5348909772737</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="565">
+                <name>Landing 281</name>
+                <description>
+Run 281 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 5.0 m/s  
+• Burst Altitude: 30211 m
+• Flight Duration: 128.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="564">
+                    <coordinates>128.0681946226877,36.85600615505493,431.1061186779465</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="567">
+                <name>Landing 282</name>
+                <description>
+Run 282 Parameters:
+• Ascent Rate: 4.4 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 29541 m
+• Flight Duration: 135.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="566">
+                    <coordinates>128.11838848416016,36.89038424911546,551.6869108593321</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="569">
+                <name>Landing 283</name>
+                <description>
+Run 283 Parameters:
+• Ascent Rate: 5.3 m/s
+• Descent Rate: 5.2 m/s  
+• Burst Altitude: 29672 m
+• Flight Duration: 120.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="568">
+                    <coordinates>128.05363973174727,36.841474408784734,517.8308181948514</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="571">
+                <name>Landing 284</name>
+                <description>
+Run 284 Parameters:
+• Ascent Rate: 4.6 m/s
+• Descent Rate: 4.4 m/s  
+• Burst Altitude: 30153 m
+• Flight Duration: 142.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="570">
+                    <coordinates>128.14061331141912,36.89911967574028,354.8842895702471</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="573">
+                <name>Landing 285</name>
+                <description>
+Run 285 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 30162 m
+• Flight Duration: 123.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="572">
+                    <coordinates>128.03644469125982,36.84413266461866,431.12586110828386</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="575">
+                <name>Landing 286</name>
+                <description>
+Run 286 Parameters:
+• Ascent Rate: 4.4 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 29995 m
+• Flight Duration: 134.9 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="574">
+                    <coordinates>128.08573747995305,36.88127772946511,303.8609668511513</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="577">
+                <name>Landing 287</name>
+                <description>
+Run 287 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 5.5 m/s  
+• Burst Altitude: 29405 m
+• Flight Duration: 119.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="576">
+                    <coordinates>128.0499283810152,36.84154500571291,483.33292247972446</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="579">
+                <name>Landing 288</name>
+                <description>
+Run 288 Parameters:
+• Ascent Rate: 4.5 m/s
+• Descent Rate: 4.7 m/s  
+• Burst Altitude: 29693 m
+• Flight Duration: 139.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="578">
+                    <coordinates>128.1382977700212,36.896845737585295,239.69896197929498</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="581">
+                <name>Landing 289</name>
+                <description>
+Run 289 Parameters:
+• Ascent Rate: 5.2 m/s
+• Descent Rate: 5.1 m/s  
+• Burst Altitude: 30744 m
+• Flight Duration: 126.1 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="580">
+                    <coordinates>128.0386037803493,36.842474291684304,334.2590229248961</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="583">
+                <name>Landing 290</name>
+                <description>
+Run 290 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 4.5 m/s  
+• Burst Altitude: 29709 m
+• Flight Duration: 135.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="582">
+                    <coordinates>128.12776389296664,36.88655295197428,437.28191112725017</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="585">
+                <name>Landing 291</name>
+                <description>
+Run 291 Parameters:
+• Ascent Rate: 4.7 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 30924 m
+• Flight Duration: 138.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="584">
+                    <coordinates>128.08715842560878,36.8774401953123,309.72243728773526</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="587">
+                <name>Landing 292</name>
+                <description>
+Run 292 Parameters:
+• Ascent Rate: 4.3 m/s
+• Descent Rate: 5.3 m/s  
+• Burst Altitude: 30446 m
+• Flight Duration: 139.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="586">
+                    <coordinates>128.095645694008,36.892445254803064,677.3168361189239</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="589">
+                <name>Landing 293</name>
+                <description>
+Run 293 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 5.6 m/s  
+• Burst Altitude: 30007 m
+• Flight Duration: 123.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="588">
+                    <coordinates>128.04078544383174,36.84369426484352,400.4592648196385</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="591">
+                <name>Landing 294</name>
+                <description>
+Run 294 Parameters:
+• Ascent Rate: 3.7 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 29249 m
+• Flight Duration: 155.8 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="590">
+                    <coordinates>128.22226192482762,36.95683999828806,138.891755544138</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="593">
+                <name>Landing 295</name>
+                <description>
+Run 295 Parameters:
+• Ascent Rate: 5.5 m/s
+• Descent Rate: 4.3 m/s  
+• Burst Altitude: 30505 m
+• Flight Duration: 130.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="592">
+                    <coordinates>128.0895848198029,36.85697248657871,263.34331348148567</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="595">
+                <name>Landing 296</name>
+                <description>
+Run 296 Parameters:
+• Ascent Rate: 5.0 m/s
+• Descent Rate: 5.3 m/s  
+• Burst Altitude: 29399 m
+• Flight Duration: 121.7 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="594">
+                    <coordinates>128.06261450240888,36.84843579591752,584.1320938264921</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="597">
+                <name>Landing 297</name>
+                <description>
+Run 297 Parameters:
+• Ascent Rate: 4.8 m/s
+• Descent Rate: 4.8 m/s  
+• Burst Altitude: 30181 m
+• Flight Duration: 134.5 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="596">
+                    <coordinates>128.0974010353391,36.87656938643331,441.19357735253163</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="599">
+                <name>Landing 298</name>
+                <description>
+Run 298 Parameters:
+• Ascent Rate: 5.7 m/s
+• Descent Rate: 4.2 m/s  
+• Burst Altitude: 30506 m
+• Flight Duration: 127.0 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="598">
+                    <coordinates>128.0780598374441,36.84720519906479,400.98785962653335</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="601">
+                <name>Landing 299</name>
+                <description>
+Run 299 Parameters:
+• Ascent Rate: 3.9 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 30085 m
+• Flight Duration: 153.6 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="600">
+                    <coordinates>128.17323701626054,36.93779226950577,260.00887455132386</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="603">
+                <name>Landing 300</name>
+                <description>
+Run 300 Parameters:
+• Ascent Rate: 5.1 m/s
+• Descent Rate: 4.9 m/s  
+• Burst Altitude: 29447 m
+• Flight Duration: 125.4 minutes
+• Dataset: 2025-09-02T00:00:00Z
+            </description>
+                <Point id="602">
+                    <coordinates>128.08356896154365,36.855990201898706,332.6065782813857</coordinates>
+                </Point>
+            </Placemark>
+        </Folder>
+        <Folder id="3">
+            <Style id="606">
+                <IconStyle id="607">
+                    <colorMode>normal</colorMode>
+                    <scale>1.5</scale>
+                    <heading>0</heading>
+                    <Icon id="608">
+                        <href>http://maps.google.com/mapfiles/kml/pushpin/red-pushpin.png</href>
+                    </Icon>
+                </IconStyle>
+            </Style>
+            <Style id="615">
+                <LineStyle id="617">
+                    <color>ffff0000</color>
+                    <colorMode>normal</colorMode>
+                    <width>2</width>
+                </LineStyle>
+                <PolyStyle id="616">
+                    <color>64ff0000</color>
+                    <colorMode>normal</colorMode>
+                    <fill>1</fill>
+                    <outline>1</outline>
+                </PolyStyle>
+            </Style>
+            <name>Statistical Analysis</name>
+            <Placemark id="605">
+                <name>Mean Landing Point</name>
+                <description>
+Statistical Center of 300 simulations
+Coordinates: 36.863987°, 128.084799°
+        </description>
+                <styleUrl>#606</styleUrl>
+                <Point id="604">
+                    <coordinates>128.08479941966576,36.86398668539296,0</coordinates>
+                </Point>
+            </Placemark>
+            <Placemark id="610">
+                <name>95% Confidence Ellipse</name>
+                <description>
+95% Confidence Ellipse
+• Covers 95% of predicted landing points
+• Size: 12.58km × 2.51km  
+• Orientation: 30.6° from east
+• Area: ~99.3 km²
+        </description>
+                <styleUrl>#615</styleUrl>
+                <Polygon id="609">
+                    <outerBoundaryIs>
+                        <LinearRing id="613">
+                            <coordinates>128.20630348303433,36.93598460370021,0 128.20390017446852,36.93785582717674,0 128.19961857585213,36.938562090160055,0 128.19352621055305,36.938092254461004,0 128.18571915881142,36.936453729669225,0 128.17632054249694,36.9336723562995,0 128.16547858340337,36.92979199827138,0 128.15336426570224,36.924873851148966,0 128.14016863942047,36.91899547705036,0 128.12609980746717,36.91224958144665,0 128.11137964372662,36.904742551141325,0 128.09624029397435,36.89659277648677,0 128.0809205147998,36.887928784297735,0 128.06566190827215,36.878887210906655,0 128.05070511173133,36.86961064732707,0 128.03628600279362,36.860245390508204,0 128.02263197942048,36.85093913614461,0 128.00995837371704,36.84183864942689,0 127.99846505601609,36.83308745046695,0 127.98833328280354,36.8248235509001,0 127.97972283819539,36.81717727735912,0 127.97276951404673,36.81026921614543,0 127.9675829684331,36.804208311511026,0 127.96424499627713,36.799090147542614,0 127.96280823939371,36.794995440743406,0 127.9632953562972,36.791988767085705,0 127.965698664863,36.79011754360918,0 127.96998026347939,36.78941128062586,0 127.97607262877848,36.78988111632491,0 127.98387968052009,36.79151964111669,0 127.99327829683456,36.794301014486415,0 128.00412025592814,36.79818137251454,0 128.01623457362928,36.80309951963695,0 128.02943019991105,36.80897789373556,0 128.04349903186434,36.815723789339266,0 128.0582191956049,36.82323081964459,0 128.07335854535717,36.83138059429915,0 128.0886783245317,36.84004458648818,0 128.10393693105937,36.84908615987926,0 128.11889372760018,36.858362723458846,0 128.1333128365379,36.867727980277714,0 128.14696685991103,36.87703423464131,0 128.15964046561447,36.88613472135903,0 128.1711337833154,36.89488592031897,0 128.18126555652796,36.90314981988582,0 128.18987600113613,36.9107960934268,0 128.1968293252848,36.91770415464049,0 128.2020158708984,36.92376505927489,0 128.20535384305438,36.928883223243304,0 128.2067905999378,36.93297793004251,0 128.20630348303433,36.93598460370021,0</coordinates>
+                        </LinearRing>
+                    </outerBoundaryIs>
+                </Polygon>
+            </Placemark>
+        </Folder>
+    </Document>
+</kml>
