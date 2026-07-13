@@ -4,6 +4,7 @@ import json
 import math
 import logging
 import requests
+import numpy as np
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -117,6 +118,15 @@ def load_csv(filepath):
             rows.append(row)
     return rows
 
+def _read_csv_first_row(filepath):
+    with open(filepath, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        return next(reader, {})
+
+def _count_csv_rows(filepath):
+    with open(filepath, "r", encoding="utf-8") as f:
+        return sum(1 for _ in f) - 1
+
 def list_weather():
     wdir = get_weather_dir()
     files = []
@@ -125,22 +135,27 @@ def list_weather():
             fpath = os.path.join(wdir, fname)
             size = os.path.getsize(fpath)
             mtime = datetime.fromtimestamp(os.path.getmtime(fpath), tz=timezone.utc)
-            rows = load_csv(fpath)
-            meta = {}
-            if rows:
-                meta = {
-                    "location_name": rows[0].get("location_name", ""),
-                    "latitude": rows[0].get("latitude"),
-                    "longitude": rows[0].get("longitude"),
-                }
+            row = _read_csv_first_row(fpath)
+            row_count = _count_csv_rows(fpath)
             files.append({
                 "filename": fname,
                 "size": size,
                 "modified": mtime.isoformat(),
-                "row_count": len(rows),
-                **meta,
+                "row_count": row_count,
+                "location_name": row.get("location_name", ""),
+                "latitude": _try_float(row.get("latitude")),
+                "longitude": _try_float(row.get("longitude")),
             })
     return files
+
+
+def _try_float(v):
+    if v is None or v == "None":
+        return None
+    try:
+        return float(v)
+    except (ValueError, TypeError):
+        return None
 
 def delete_weather(filename):
     wdir = get_weather_dir()
@@ -154,6 +169,41 @@ def delete_weather(filename):
 def get_weather_path(filename):
     wdir = get_weather_dir()
     return os.path.join(wdir, filename)
+
+class WindInterpolator:
+    def __init__(self, rows):
+        heights = []
+        u_vals = []
+        v_vals = []
+        for r in rows:
+            h = r.get("geopotential_height_m")
+            ws = r.get("wind_speed_ms") or 0
+            wd = r.get("wind_direction_deg") or 0
+            if h is not None:
+                heights.append(h)
+                wd_rad = math.radians(wd)
+                u_vals.append(-ws * math.sin(wd_rad))
+                v_vals.append(-ws * math.cos(wd_rad))
+
+        if not heights:
+            self.heights = np.array([0.0, 50000.0])
+            self.u = np.array([0.0, 0.0])
+            self.v = np.array([0.0, 0.0])
+            return
+
+        idx = np.argsort(heights)
+        self.heights = np.array(heights, dtype=float)[idx]
+        self.u = np.array(u_vals, dtype=float)[idx]
+        self.v = np.array(v_vals, dtype=float)[idx]
+
+    def get_wind(self, altitude):
+        if altitude <= self.heights[0]:
+            return float(self.u[0]), float(self.v[0])
+        if altitude >= self.heights[-1]:
+            return float(self.u[-1]), float(self.v[-1])
+        u = float(np.interp(altitude, self.heights, self.u))
+        v = float(np.interp(altitude, self.heights, self.v))
+        return u, v
 
 def wind_at_altitude(rows, timestamp, altitude):
     if not rows:

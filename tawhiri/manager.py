@@ -19,14 +19,12 @@ Command-line manager for API webapp
 
 """
 import os
+import sys
 from flask import send_file, send_from_directory, redirect, url_for
-# Change import to work with flask 1.1.4
-#from flask.ext.script import Manager
-from flask_script import Manager
 from .api import app
-manager = Manager(app)
 
-def main():
+
+def setup_routes():
     if 'TAWHIRI_SETTINGS' in os.environ:
         app.config.from_envvar('TAWHIRI_SETTINGS')
 
@@ -46,4 +44,20 @@ def main():
         def send_ui_redirect():
             return redirect(url_for('send_index'))
 
-    return manager.run()
+
+def main():
+    setup_routes()
+
+    port = int(os.environ.get('PORT', 5000))
+    debug = '--debug' in sys.argv
+
+    # Support --port argument
+    for i, arg in enumerate(sys.argv):
+        if arg == '--port' and i + 1 < len(sys.argv):
+            port = int(sys.argv[i + 1])
+
+    app.run(host='0.0.0.0', port=port, debug=debug)
+
+
+if __name__ == '__main__':
+    main()

@@ -18,9 +18,9 @@ def _ts_to_rfc3339(ts):
     from strict_rfc3339 import timestamp_to_rfc3339_utcoffset
     return timestamp_to_rfc3339_utcoffset(ts)
 
-def predict_trajectory(weather_rows, launch_lat, launch_lon, launch_time,
+def predict_trajectory(interpolator, launch_lat, launch_lon, launch_time,
                        ascent_rate, burst_altitude, descent_rate,
-                       dt=30.0):
+                       dt=180.0):
     if isinstance(launch_time, str):
         launch_ts = _rfc3339_to_ts(launch_time)
     elif isinstance(launch_time, (int, float)):
@@ -32,13 +32,11 @@ def predict_trajectory(weather_rows, launch_lat, launch_lon, launch_time,
     lat, lon, alt = launch_lat, launch_lon, 0.0
     ascent_traj = [(lat, lon, alt, t)]
 
-    # Ascent phase
     time_since_launch = 0.0
     while alt < burst_altitude:
         time_since_launch += dt
         t = launch_ts + time_since_launch
-        u, v = weather.wind_at_altitude(weather_rows, t, alt)
-        # Lateral movement
+        u, v = interpolator.get_wind(alt)
         dlat = _180_PI * v / R
         dlon = _180_PI * u / (R * math.cos(lat * PI_180))
         lat += dlat * dt
@@ -46,12 +44,11 @@ def predict_trajectory(weather_rows, launch_lat, launch_lon, launch_time,
         alt += ascent_rate * dt
         ascent_traj.append((lat, lon, alt, t))
 
-    # Descent phase
     descent_traj = []
     while alt > 0:
         time_since_launch += dt
         t = launch_ts + time_since_launch
-        u, v = weather.wind_at_altitude(weather_rows, t, alt)
+        u, v = interpolator.get_wind(alt)
         dlat = _180_PI * v / R
         dlon = _180_PI * u / (R * math.cos(lat * PI_180))
         lat += dlat * dt
@@ -82,9 +79,11 @@ def predict_trajectory(weather_rows, launch_lat, launch_lon, launch_time,
         }
     }
 
+
 def run_ensemble(weather_rows, launch_lat, launch_lon, launch_time,
                  ascent_rate, burst_altitude, descent_rate,
                  n=200):
+    interpolator = weather.WindInterpolator(weather_rows)
     results = []
     for _ in range(n):
         ar = random.gauss(ascent_rate, ascent_rate * 0.10)
@@ -94,7 +93,7 @@ def run_ensemble(weather_rows, launch_lat, launch_lon, launch_time,
         ba = max(ba, launch_lat + 100)
         dr = max(dr, 0.5)
         try:
-            traj = predict_trajectory(weather_rows, launch_lat, launch_lon,
+            traj = predict_trajectory(interpolator, launch_lat, launch_lon,
                                       launch_time, ar, ba, dr)
             results.append(traj)
         except Exception as e:

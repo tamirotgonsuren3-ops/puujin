@@ -31,15 +31,10 @@ import datetime
 import logging
 from pathlib import Path
 
-from tawhiri import solver, models
 from tawhiri.dataset import Dataset as WindDataset
 from tawhiri.warnings import WarningCounts
-from tawhiri.csvformatter import format_csv
-from tawhiri.kmlformatter import format_kml
-from tawhiri.summary_csv_statistics import complete_ensemble_workflow
 from tawhiri import weather as weather_module
 from tawhiri import predictor as predictor_module
-from ruaumoko import Dataset as ElevationDataset
 
 
 app = Flask(__name__)
@@ -53,6 +48,7 @@ DEFAULT_CONFIG_FILE = "base_config.json"
 
 # Util functions ##############################################################
 def ruaumoko_ds():
+    from ruaumoko import Dataset as ElevationDataset
     if not hasattr("ruaumoko_ds", "once"):
         ds_loc = app.config.get('ELEVATION_DATASET', ElevationDataset.default_location)
         ruaumoko_ds.once = ElevationDataset(ds_loc)
@@ -243,6 +239,8 @@ def run_prediction(req):
     """
     Run the prediction.
     """
+    from tawhiri import solver, models
+
     # Response dict
     resp = {
         "request": req,
@@ -494,8 +492,10 @@ def predict():
         burst_altitude = float(data.get("burst_altitude", 30000.0))
         descent_rate = float(data.get("descent_rate", 5.0))
 
+        interpolator = weather_module.WindInterpolator(weather_rows)
+
         ideal = predictor_module.predict_trajectory(
-            weather_rows, launch_lat, launch_lon, launch_time,
+            interpolator, launch_lat, launch_lon, launch_time,
             ascent_rate, burst_altitude, descent_rate)
 
         ensemble = predictor_module.run_ensemble(
@@ -601,7 +601,10 @@ def macro_predict_endpoint():
             output_dir = Path("/results") / output_dir_name
             output_dir.mkdir(parents=True, exist_ok=True)
             
-            # Save ideal trajectory files
+            from tawhiri.csvformatter import format_csv
+            from tawhiri.kmlformatter import format_kml
+            from tawhiri.summary_csv_statistics import complete_ensemble_workflow
+
             ideal_csv_output = format_csv(ideal_prediction_result)
             ideal_kml_output = format_kml(ideal_prediction_result)
             (output_dir / "ideal_trajectory.csv").write_text(ideal_csv_output['data'])
