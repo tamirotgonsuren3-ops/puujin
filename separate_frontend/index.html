@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tawhiri - Balloon Prediction</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <h2>Tawhiri</h2>
+        <p class="subtitle">High Altitude Balloon Prediction</p>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-page="weather">Weather</button>
+        <button class="nav-btn" data-page="predict">Prediction</button>
+        <button class="nav-btn" data-page="sites">Best Sites</button>
+      </nav>
+      <div class="sidebar-content">
+        <!-- Weather -->
+        <div id="page-weather" class="page active">
+          <div class="section">
+            <h3>Download Weather</h3>
+            <div class="form-group">
+              <label>Location Name</label>
+              <input type="text" id="weather-location-name" placeholder="e.g. Ulaanbaatar" />
+            </div>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Latitude</label>
+                <input type="number" id="weather-lat" step="any" placeholder="47.92" />
+              </div>
+              <div class="form-group flex-1">
+                <label>Longitude</label>
+                <input type="number" id="weather-lon" step="any" placeholder="106.92" />
+              </div>
+            </div>
+            <button id="btn-download-weather" class="btn btn-primary">Download Weather</button>
+          </div>
+          <div class="section">
+            <h3>Downloaded Data</h3>
+            <div id="weather-list">
+              <p class="text-muted">No weather data yet.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Prediction -->
+        <div id="page-predict" class="page">
+          <div class="section">
+            <h3>Balloon Prediction</h3>
+            <div class="form-group">
+              <label>Select Weather File</label>
+              <select id="pred-weather-file">
+                <option value="">-- Download weather data first --</option>
+              </select>
+            </div>
+            <h4>Launch Location</h4>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Latitude</label>
+                <input type="number" id="pred-lat" step="any" placeholder="Auto" />
+              </div>
+              <div class="form-group flex-1">
+                <label>Longitude</label>
+                <input type="number" id="pred-lon" step="any" placeholder="Auto" />
+              </div>
+            </div>
+            <h4>Balloon Parameters</h4>
+            <div class="form-group">
+              <label>Ascent Rate (m/s)</label>
+              <input type="number" id="pred-ascent-rate" value="5.0" step="0.1" min="0.1" />
+            </div>
+            <div class="form-group">
+              <label>Burst Altitude (m)</label>
+              <input type="number" id="pred-burst-alt" value="30000" step="100" min="1000" />
+            </div>
+            <div class="form-group">
+              <label>Descent Rate (m/s)</label>
+              <input type="number" id="pred-descent-rate" value="5.0" step="0.1" min="0.1" />
+            </div>
+            <button id="btn-predict" class="btn btn-primary">Predict Launch Point</button>
+            <div id="prediction-status"></div>
+          </div>
+        </div>
+        <!-- Best Sites -->
+        <div id="page-sites" class="page">
+          <div class="section">
+            <h3>Best Launch Sites</h3>
+            <p class="text-muted">Click on the map to select a center point, then enter search radius.</p>
+            <div class="form-group">
+              <label>Center Latitude</label>
+              <input type="number" id="sites-lat" step="any" placeholder="Click map" readonly />
+            </div>
+            <div class="form-group">
+              <label>Center Longitude</label>
+              <input type="number" id="sites-lon" step="any" placeholder="Click map" readonly />
+            </div>
+            <div class="form-group">
+              <label>Search Radius (km)</label>
+              <input type="number" id="sites-radius" value="50" min="1" max="200" step="1" />
+            </div>
+            <button id="btn-find-sites" class="btn btn-primary">Find Best Launch Sites</button>
+            <div id="sites-status"></div>
+          </div>
+          <div class="section" id="sites-results-section" style="display:none">
+            <h3>Top 3 Sites</h3>
+            <div id="sites-results"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="map-container">
+      <div id="map"></div>
+      <div id="toast-container"></div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -29,6 +29,7 @@ import requests
 import numpy as np
 import datetime
 import logging
+import math
 from pathlib import Path
 
 from tawhiri.dataset import Dataset as WindDataset
@@ -518,6 +519,121 @@ def predict():
             }
         })
 
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+
+# Best Launch Sites endpoint ##################################################
+def _haversine_km(lat1, lon1, lat2, lon2):
+    R = 6371.0
+    dlat = math.radians(lat2 - lat1)
+    dlon = math.radians(lon2 - lon1)
+    a = math.sin(dlat/2)**2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon/2)**2
+    return R * 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+
+def _generate_candidate_points(lat, lon, radius_km, n_points=12):
+    points = []
+    if n_points <= 1:
+        return [(lat, lon)]
+    inner = int(max(1, n_points // 3))
+    outer = n_points - inner
+    for i in range(inner):
+        angle = 2 * math.pi * i / inner
+        dist = radius_km * 0.35
+        dlat = dist / 111.0
+        dlon = dist / (111.0 * math.cos(math.radians(lat)))
+        points.append((lat + dlat * math.cos(angle), lon + dlon * math.sin(angle)))
+    for i in range(outer):
+        angle = 2 * math.pi * i / outer + math.pi / outer
+        dist = radius_km * 0.75
+        dlat = dist / 111.0
+        dlon = dist / (111.0 * math.cos(math.radians(lat)))
+        points.append((lat + dlat * math.cos(angle), lon + dlon * math.sin(angle)))
+    return points
+
+def _score_launch_site(weather_rows):
+    if not weather_rows:
+        return 0, "No weather data"
+    low_rows = [r for r in weather_rows if r.get("geopotential_height_m") is not None and r["geopotential_height_m"] <= 500]
+    mid_rows = [r for r in weather_rows if r.get("geopotential_height_m") is not None and 500 < r["geopotential_height_m"] <= 2000]
+    surface_speed = sum(r["wind_speed_ms"] or 0 for r in low_rows) / max(len(low_rows), 1)
+    mid_speed = sum(r["wind_speed_ms"] or 0 for r in mid_rows) / max(len(mid_rows), 1)
+    surface_score = max(0, 1 - surface_speed / 15)
+    mid_score = max(0, 1 - mid_speed / 20)
+    if len(weather_rows) > 1:
+        heights = sorted([r["geopotential_height_m"] for r in weather_rows if r.get("geopotential_height_m") is not None])
+        wind_speeds = []
+        for h in heights:
+            match = [r for r in weather_rows if r.get("geopotential_height_m") == h]
+            if match:
+                wind_speeds.append(match[0]["wind_speed_ms"] or 0)
+        shear_penalty = 0
+        if len(wind_speeds) > 1:
+            diff = max(wind_speeds) - min(wind_speeds)
+            shear_penalty = min(1, diff / 30)
+        shear_score = 1 - shear_penalty
+    else:
+        shear_score = 0.5
+    score = 0.5 * surface_score + 0.3 * mid_score + 0.2 * shear_score
+    reasons = []
+    if surface_speed < 3:
+        reasons.append("Very light surface wind (ideal)")
+    elif surface_speed < 6:
+        reasons.append("Light surface wind (good)")
+    elif surface_speed < 10:
+        reasons.append("Moderate surface wind")
+    else:
+        reasons.append("Strong surface wind (less ideal)")
+    if shear_score > 0.7:
+        reasons.append("Low wind shear (stable profile)")
+    elif shear_score > 0.4:
+        reasons.append("Moderate wind shear")
+    else:
+        reasons.append("High wind shear (unstable)")
+    return round(score, 4), "; ".join(reasons)
+
+@app.route('/api/v{0}/best_launch_sites'.format(API_VERSION), methods=['POST'])
+def best_launch_sites():
+    g.request_start_time = time.time()
+    try:
+        data = request.get_json(force=True)
+        lat = float(data.get("latitude"))
+        lon = float(data.get("longitude"))
+        radius_km = float(data.get("radius_km", 10))
+        if radius_km < 1 or radius_km > 200:
+            return jsonify({"error": "radius_km must be between 1 and 200"}), 400
+        candidates = _generate_candidate_points(lat, lon, radius_km)
+        results = []
+        for idx, (clat, clon) in enumerate(candidates):
+            try:
+                raw = weather_module.fetch_weather(clat, clon)
+                rows = weather_module.weather_to_rows(raw, f"candidate_{idx}")
+                score, reasons = _score_launch_site(rows)
+                dist = _haversine_km(lat, lon, clat, clon)
+                results.append({
+                    "latitude": round(clat, 4),
+                    "longitude": round(clon, 4),
+                    "score": score,
+                    "distance_km": round(dist, 2),
+                    "reasons": reasons,
+                })
+            except Exception as e:
+                results.append({
+                    "latitude": round(clat, 4),
+                    "longitude": round(clon, 4),
+                    "score": 0,
+                    "distance_km": round(_haversine_km(lat, lon, clat, clon), 2),
+                    "reasons": f"Weather fetch failed: {str(e)}",
+                })
+        results.sort(key=lambda x: x["score"], reverse=True)
+        top3 = results[:3]
+        return jsonify({
+            "status": "success",
+            "center_latitude": lat,
+            "center_longitude": lon,
+            "radius_km": radius_km,
+            "candidates_evaluated": len(results),
+            "best_sites": top3,
+        })
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 500
 
