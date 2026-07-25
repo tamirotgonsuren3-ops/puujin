@@ -602,37 +602,82 @@ def best_launch_sites():
         if radius_km < 1 or radius_km > 200:
             return jsonify({"error": "radius_km must be between 1 and 200"}), 400
         candidates = _generate_candidate_points(lat, lon, radius_km)
-        results = []
+        all_sites = []
         for idx, (clat, clon) in enumerate(candidates):
             try:
                 raw = weather_module.fetch_weather(clat, clon)
                 rows = weather_module.weather_to_rows(raw, f"candidate_{idx}")
                 score, reasons = _score_launch_site(rows)
                 dist = _haversine_km(lat, lon, clat, clon)
-                results.append({
-                    "latitude": round(clat, 4),
-                    "longitude": round(clon, 4),
-                    "score": score,
-                    "distance_km": round(dist, 2),
-                    "reasons": reasons,
+                all_sites.append({
+                    "latitude": clat, "longitude": clon,
+                    "score": score, "distance_km": dist,
+                    "reasons": reasons, "weather_rows": rows,
                 })
             except Exception as e:
-                results.append({
-                    "latitude": round(clat, 4),
-                    "longitude": round(clon, 4),
-                    "score": 0,
-                    "distance_km": round(_haversine_km(lat, lon, clat, clon), 2),
+                all_sites.append({
+                    "latitude": clat, "longitude": clon,
+                    "score": 0, "distance_km": _haversine_km(lat, lon, clat, clon),
                     "reasons": f"Weather fetch failed: {str(e)}",
+                    "weather_rows": [],
                 })
-        results.sort(key=lambda x: x["score"], reverse=True)
-        top3 = results[:3]
+        all_sites.sort(key=lambda x: x["score"], reverse=True)
+        top3_sites = all_sites[:3]
+        best_sites = []
+        for i, site in enumerate(top3_sites):
+            if not site["weather_rows"]:
+                best_sites.append({
+                    "latitude": round(site["latitude"], 4),
+                    "longitude": round(site["longitude"], 4),
+                    "score": site["score"],
+                    "distance_km": round(site["distance_km"], 2),
+                    "reasons": site["reasons"],
+                    "prediction": None,
+                })
+                continue
+            try:
+                launch_time = datetime.datetime.now(datetime.timezone.utc).isoformat()
+                ascent_rate = float(data.get("ascent_rate", 5.0))
+                burst_altitude = float(data.get("burst_altitude", 30000.0))
+                descent_rate = float(data.get("descent_rate", 5.0))
+                interpolator = weather_module.WindInterpolator(site["weather_rows"])
+                ideal = predictor_module.predict_trajectory(
+                    interpolator, site["latitude"], site["longitude"], launch_time,
+                    ascent_rate, burst_altitude, descent_rate)
+                ensemble = predictor_module.run_ensemble(
+                    site["weather_rows"], site["latitude"], site["longitude"], launch_time,
+                    ascent_rate, burst_altitude, descent_rate, n=50)
+                heatmap = predictor_module.format_heatmap_data(ensemble)
+                best_sites.append({
+                    "latitude": round(site["latitude"], 4),
+                    "longitude": round(site["longitude"], 4),
+                    "score": site["score"],
+                    "distance_km": round(site["distance_km"], 2),
+                    "reasons": site["reasons"],
+                    "prediction": {
+                        "ideal": ideal,
+                        "ensemble_count": len(ensemble),
+                        "heatmap": heatmap[:200],
+                        "landing_points": predictor_module.format_landing_points(ensemble),
+                    },
+                })
+            except Exception as e:
+                best_sites.append({
+                    "latitude": round(site["latitude"], 4),
+                    "longitude": round(site["longitude"], 4),
+                    "score": site["score"],
+                    "distance_km": round(site["distance_km"], 2),
+                    "reasons": site["reasons"],
+                    "prediction": None,
+                    "prediction_error": str(e),
+                })
         return jsonify({
             "status": "success",
             "center_latitude": lat,
             "center_longitude": lon,
             "radius_km": radius_km,
-            "candidates_evaluated": len(results),
-            "best_sites": top3,
+            "candidates_evaluated": len(all_sites),
+            "best_sites": best_sites,
         })
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 500

@@ -38,9 +38,12 @@ export async function runPrediction(params) {
   });
 }
 
-export async function findBestSites(lat, lon, radiusKm) {
+export async function findBestSites(lat, lon, radiusKm, ascentRate, burstAlt, descentRate) {
   return apiFetch('/best_launch_sites', {
     method: 'POST',
-    body: JSON.stringify({ latitude: lat, longitude: lon, radius_km: radiusKm }),
+    body: JSON.stringify({
+      latitude: lat, longitude: lon, radius_km: radiusKm,
+      ascent_rate: ascentRate, burst_altitude: burstAlt, descent_rate: descentRate,
+    }),
   });
 }

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tawhiri - Balloon Prediction</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.css" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
@@ -89,7 +90,7 @@
         <div id="page-sites" class="page">
           <div class="section">
             <h3>Best Launch Sites</h3>
-            <p class="text-muted">Click on the map to select a center point, then enter search radius.</p>
+            <p class="text-muted">Click map to set center, enter radius, optionally adjust balloon params.</p>
             <div class="form-group">
               <label>Center Latitude</label>
               <input type="number" id="sites-lat" step="any" placeholder="Click map" readonly />
@@ -102,12 +103,32 @@
               <label>Search Radius (km)</label>
               <input type="number" id="sites-radius" value="50" min="1" max="200" step="1" />
             </div>
+            <h4>Balloon Parameters</h4>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Ascent (m/s)</label>
+                <input type="number" id="sites-ascent" value="5.0" step="0.1" min="0.1" />
+              </div>
+              <div class="form-group flex-1">
+                <label>Burst Alt (m)</label>
+                <input type="number" id="sites-burst" value="30000" step="100" min="1000" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Descent (m/s)</label>
+                <input type="number" id="sites-descent" value="5.0" step="0.1" min="0.1" />
+              </div>
+            </div>
             <button id="btn-find-sites" class="btn btn-primary">Find Best Launch Sites</button>
             <div id="sites-status"></div>
           </div>
           <div class="section" id="sites-results-section" style="display:none">
             <h3>Top 3 Sites</h3>
             <div id="sites-results"></div>
+            <div id="sites-legend" style="margin-top:8px;display:none">
+              <p class="text-muted">Click site marker on map to toggle its landing heatmap</p>
+            </div>
           </div>
         </div>
       </div>
@@ -118,6 +139,7 @@
     </div>
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

@@ -1,6 +1,8 @@
 import { findBestSites } from './api.js';
 import { showToast } from './main.js';
-import { setSitesClickHandler, showSitesResults, clearSitesMarkers } from './map.js';
+import { setSitesClickHandler, showSitesResults, clearSitesMarkers, showSiteHeatmap, clearHeatmaps } from './map.js';
+
+let currentSitesData = null;
 
 export function setupBestSites() {
   setSitesClickHandler((lat, lng) => {
@@ -8,6 +10,7 @@ export function setupBestSites() {
     document.getElementById('sites-lon').value = lng;
     document.getElementById('sites-results-section').style.display = 'none';
     clearSitesMarkers();
+    currentSitesData = null;
   });
   document.getElementById('btn-find-sites').addEventListener('click', onFindSites);
 }
@@ -16,6 +19,10 @@ async function onFindSites() {
   const lat = parseFloat(document.getElementById('sites-lat').value);
   const lon = parseFloat(document.getElementById('sites-lon').value);
   const radius = parseFloat(document.getElementById('sites-radius').value);
+  const ascent = parseFloat(document.getElementById('sites-ascent').value) || 5.0;
+  const burst = parseFloat(document.getElementById('sites-burst').value) || 30000;
+  const descent = parseFloat(document.getElementById('sites-descent').value) || 5.0;
+
   if (isNaN(lat) || isNaN(lon)) {
     showToast('Click on the map to select a center point!', 'warning');
     return;
@@ -26,20 +33,25 @@ async function onFindSites() {
   }
   const btn = document.getElementById('btn-find-sites');
   const status = document.getElementById('sites-status');
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Searching...';
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Searching (fetching weather for 12 points + 50 ensemble predictions per top site)...';
   status.innerHTML = '';
   document.getElementById('sites-results-section').style.display = 'none';
   clearSitesMarkers();
+  currentSitesData = null;
   try {
-    const data = await findBestSites(lat, lon, radius);
+    const data = await findBestSites(lat, lon, radius, ascent, burst, descent);
     if (data.status === 'error') {
       showToast('Error: ' + (data.message || 'Unknown'), 'error');
       status.innerHTML = `<p class="text-muted">Error: ${data.message}</p>`;
       return;
     }
-    showSitesResults(data.best_sites);
+    currentSitesData = data.best_sites;
+    showSitesResults(data.best_sites, toggleSiteHeatmap);
     renderResults(data.best_sites, data.candidates_evaluated);
     document.getElementById('sites-results-section').style.display = 'block';
+    if (data.best_sites.some(s => s.prediction)) {
+      document.getElementById('sites-legend').style.display = 'block';
+    }
     showToast(`Found ${data.best_sites.length} best sites from ${data.candidates_evaluated} candidates`, 'success');
   } catch (e) {
     showToast('Server error: ' + e.message, 'error');
@@ -49,18 +61,47 @@ async function onFindSites() {
   }
 }
 
+function toggleSiteHeatmap(idx) {
+  if (!currentSitesData || !currentSitesData[idx]) return;
+  showSiteHeatmap(currentSitesData[idx], idx);
+}
+
 function renderResults(sites, evaluated) {
   const container = document.getElementById('sites-results');
-  container.innerHTML = `<p class="text-muted" style="margin-bottom:8px">Evaluated ${evaluated} candidate points</p>`;
   const labels = ['Best Choice', 'Second Choice', 'Third Choice'];
+  const colors = ['#4caf50', '#ff9800', '#f44336'];
+  let html = `<p class="text-muted" style="margin-bottom:8px">Evaluated ${evaluated} candidate points</p>`;
   sites.forEach((site, i) => {
-    container.innerHTML += `
-      <div class="site-card">
-        <div class="rank">#${i + 1} - ${labels[i]}</div>
+    const hasPred = site.prediction && site.prediction.heatmap && site.prediction.heatmap.length > 0;
+    html += `
+      <div class="site-card" style="border-left-color:${colors[i]}">
+        <div class="rank" style="color:${colors[i]}">#${i + 1} - ${labels[i]}</div>
         <div class="coords">${site.latitude}, ${site.longitude}</div>
         <div class="distance">${site.distance_km} km from center</div>
-        <div class="score">Score: ${site.score}</div>
-        <div class="reasons">${site.reasons}</div>
-      </div>`;
+        <div class="score" style="color:${colors[i]}">Score: ${site.score}</div>
+        <div class="reasons">${site.reasons}</div>`;
+    if (hasPred) {
+      const p = site.prediction;
+      const landing = p.ideal ? p.ideal.landing : null;
+      if (landing) {
+        html += `<div class="reasons" style="margin-top:4px">Landing: ${landing.latitude.toFixed(4)}, ${landing.longitude.toFixed(4)}</div>`;
+      }
+      html += `<div class="reasons">${p.ensemble_count} ensemble runs</div>`;
+      html += `<button class="btn-sm" onclick="window._toggleHeat(${i})" style="margin-top:6px;background:${colors[i]};color:#fff">Show Heatmap</button>`;
+    } else if (site.prediction_error) {
+      html += `<div class="reasons" style="color:#e74c3c">Prediction failed: ${site.prediction_error}</div>`;
+    }
+    html += `</div>`;
   });
+  container.innerHTML = html;
+
+  window._toggleHeat = (idx) => {
+    toggleSiteHeatmap(idx);
+    const btns = container.querySelectorAll('.btn-sm');
+    btns.forEach((b, j) => {
+      b.textContent = j === idx ? 'Hide Heatmap' : 'Show Heatmap';
+    });
+    const legend = document.getElementById('sites-legend');
+    legend.style.display = 'block';
+  };
 }

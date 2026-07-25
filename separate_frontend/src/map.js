@@ -1,5 +1,9 @@
 let map, clickMarker, sitesMarkers = [], trajectoryLayers = [];
+let sitesHeatLayers = [];
+let activeHeatIdx = -1;
 let onSitesClick = null;
+
+const COLORS = ['#4caf50', '#ff9800', '#f44336'];
 
 export function initMap() {
   map = L.map('map', {
@@ -40,13 +44,8 @@ export function initMap() {
   return map;
 }
 
-export function getMap() {
-  return map;
-}
-
-export function setSitesClickHandler(handler) {
-  onSitesClick = handler;
-}
+export function getMap() { return map; }
+export function setSitesClickHandler(handler) { onSitesClick = handler; }
 
 function setClickMarker(lat, lng) {
   if (clickMarker) map.removeLayer(clickMarker);
@@ -56,34 +55,140 @@ function setClickMarker(lat, lng) {
   clickMarker.bindPopup(`Center: ${lat.toFixed(4)}, ${lng.toFixed(4)}`).openPopup();
 }
 
-export function showSitesResults(sites) {
+function numberedIcon(num, color) {
+  return L.divIcon({
+    html: `<div style="
+      width:32px;height:32px;border-radius:50%;
+      background:${color};color:#fff;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:16px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.4);
+      border:2px solid #fff;
+    ">${num}</div>`,
+    className: '',
+    iconSize: [32, 32],
+    iconAnchor: [16, 16],
+    popupAnchor: [0, -18],
+  });
+}
+
+export function showSitesResults(sites, onMarkerClick) {
   clearSitesMarkers();
-  const colors = ['#4caf50', '#ff9800', '#f44336'];
   sites.forEach((site, i) => {
-    const m = L.circleMarker([site.latitude, site.longitude], {
-      color: colors[i], fillColor: colors[i], fillOpacity: 0.8, radius: 10 + (3 - i) * 2,
+    const num = i + 1;
+    const color = COLORS[i];
+    const m = L.marker([site.latitude, site.longitude], {
+      icon: numberedIcon(num, color),
     }).addTo(map);
+
+    const hasPred = site.prediction && site.prediction.heatmap && site.prediction.heatmap.length > 0;
+
     m.bindPopup(`
-      <b>#${i + 1} Site</b><br/>
+      <b>#${num} Launch Site</b><br/>
       Score: ${site.score}<br/>
-      ${site.latitude}, ${site.longitude}<br/>
+      Lat: ${site.latitude}, Lon: ${site.longitude}<br/>
       ${site.distance_km} km from center<br/>
-      ${site.reasons}
+      ${site.reasons}<br/>
+      ${hasPred
+        ? `<button class="btn-toggle-heat" data-idx="${i}" style="
+             margin-top:6px;padding:4px 10px;background:#4fc3f7;
+             color:#1a1a2e;border:none;border-radius:4px;cursor:pointer;
+             font-size:12px;font-weight:600;
+           ">Toggle Landing Heatmap</button>`
+        : '<span style="color:#999;font-size:11px">No prediction data</span>'}
     `);
+
+    m.on('popupopen', () => {
+      const btn = document.querySelector('.btn-toggle-heat');
+      if (btn) btn.onclick = () => { if (onMarkerClick) onMarkerClick(i); };
+    });
+
+    m.siteIdx = i;
+    if (onMarkerClick) {
+      m.on('click', () => onMarkerClick(i));
+    }
     sitesMarkers.push(m);
   });
+
   const allPoints = sites.map(s => [s.latitude, s.longitude]);
-  const bounds = L.latLngBounds(allPoints);
-  map.fitBounds(bounds.pad(0.3));
+  if (allPoints.length) {
+    map.fitBounds(L.latLngBounds(allPoints).pad(0.3));
+  }
+}
+
+export function showSiteHeatmap(siteData, idx) {
+  if (!siteData.prediction || !siteData.prediction.heatmap || !siteData.prediction.heatmap.length) {
+    return;
+  }
+  if (activeHeatIdx === idx && sitesHeatLayers[idx] && map.hasLayer(sitesHeatLayers[idx])) {
+    clearHeatmaps();
+    return;
+  }
+  clearHeatmaps();
+  activeHeatIdx = idx;
+
+  const hl = L.heatLayer(siteData.prediction.heatmap, {
+    radius: 20,
+    blur: 12,
+    maxZoom: 10,
+    max: 1.0,
+    gradient: {
+      0.0: COLORS[idx] + '00',
+      0.3: COLORS[idx] + '66',
+      0.6: COLORS[idx] + 'aa',
+      1.0: COLORS[idx],
+    },
+  }).addTo(map);
+
+  if (siteData.prediction.ideal) {
+    const ideal = siteData.prediction.ideal;
+    if (ideal.ascent && ideal.ascent.length) {
+      const coords = ideal.ascent.map(p => [p.latitude, p.longitude]);
+      const line = L.polyline(coords, { color: COLORS[idx], weight: 2, opacity: 0.5, dashArray: '4, 4' }).addTo(map);
+      trajectoryLayers.push(line);
+    }
+    if (ideal.descent && ideal.descent.length) {
+      const coords = ideal.descent.map(p => [p.latitude, p.longitude]);
+      const line = L.polyline(coords, { color: COLORS[idx], weight: 2, opacity: 0.5, dashArray: '2, 6' }).addTo(map);
+      trajectoryLayers.push(line);
+    }
+    if (ideal.landing) {
+      const m = L.circleMarker([ideal.landing.latitude, ideal.landing.longitude], {
+        color: COLORS[idx], fillColor: COLORS[idx], fillOpacity: 0.9, radius: 6,
+      }).addTo(map);
+      m.bindPopup(`<b>#${idx + 1} Predicted Landing</b>`);
+      trajectoryLayers.push(m);
+    }
+    if (ideal.burst) {
+      const m = L.circleMarker([ideal.burst.latitude, ideal.burst.longitude], {
+        color: '#fff', fillColor: COLORS[idx], fillOpacity: 0.7, radius: 5,
+      }).addTo(map);
+      m.bindPopup(`<b>#${idx + 1} Burst</b><br>${ideal.burst.altitude.toLocaleString()} m`);
+      trajectoryLayers.push(m);
+    }
+  }
+
+  sitesHeatLayers[idx] = hl;
+}
+
+export function clearHeatmaps() {
+  sitesHeatLayers.forEach(l => { if (l && map.hasLayer(l)) map.removeLayer(l); });
+  sitesHeatLayers = [];
+  trajectoryLayers.forEach(l => map.removeLayer(l));
+  trajectoryLayers = [];
+  activeHeatIdx = -1;
 }
 
 export function clearSitesMarkers() {
+  clearHeatmaps();
   sitesMarkers.forEach(m => map.removeLayer(m));
   sitesMarkers = [];
 }
 
 export function drawPrediction(ideal, launchLat, launchLon, heatmapData) {
-  clearTrajectory();
+  clearHeatmaps();
+  clearSitesMarkers();
+
   if (launchLat && launchLon) {
     const m = L.circleMarker([launchLat, launchLon], {
       color: '#2196f3', fillColor: '#2196f3', fillOpacity: 0.8, radius: 10,
@@ -124,6 +229,7 @@ export function drawPrediction(ideal, launchLat, launchLon, heatmapData) {
 }
 
 export function clearTrajectory() {
+  clearHeatmaps();
   trajectoryLayers.forEach(l => map.removeLayer(l));
   trajectoryLayers = [];
 }
