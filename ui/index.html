@@ -22,6 +22,9 @@
         <button class="nav-btn" data-page="predict">
           <span class="nav-icon">🎯</span> Prediction
         </button>
+        <button class="nav-btn" data-page="sites">
+          <span class="nav-icon">📍</span> Sites
+        </button>
       </nav>
       <div class="sidebar-content">
         <div id="page-weather" class="page active">
@@ -115,6 +118,51 @@
             <div id="prediction-status"></div>
           </div>
         </div>
+        <!-- Best Sites -->
+        <div id="page-sites" class="page">
+          <div class="section">
+            <h3>Best Launch Sites</h3>
+            <p class="text-muted">Click the map to set center point, enter search radius.</p>
+            <div class="form-group">
+              <label>Center Latitude</label>
+              <input type="number" id="sites-lat" step="any" placeholder="Click map or type" />
+            </div>
+            <div class="form-group">
+              <label>Center Longitude</label>
+              <input type="number" id="sites-lon" step="any" placeholder="Click map or type" />
+            </div>
+            <div class="form-group">
+              <label>Search Radius (km)</label>
+              <input type="number" id="sites-radius" value="50" min="1" max="200" step="1" />
+            </div>
+            <h4>Balloon Parameters</h4>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Ascent (m/s)</label>
+                <input type="number" id="sites-ascent" value="5.0" step="0.1" min="0.1" />
+              </div>
+              <div class="form-group flex-1">
+                <label>Burst Alt (m)</label>
+                <input type="number" id="sites-burst" value="30000" step="100" min="1000" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Descent (m/s)</label>
+                <input type="number" id="sites-descent" value="5.0" step="0.1" min="0.1" />
+              </div>
+            </div>
+            <button id="btn-find-sites" class="btn btn-primary">
+              🔍 Find Best Launch Sites
+            </button>
+            <div id="sites-status"></div>
+          </div>
+          <div class="section" id="sites-results-section" style="display:none">
+            <h3>Top 3 Sites</h3>
+            <div id="sites-results"></div>
+            <p class="text-muted" id="sites-legend" style="display:none;margin-top:8px">Click site marker on map to toggle its landing heatmap</p>
+          </div>
+        </div>
       </div>
     </div>
     <div id="map-container">
@@ -145,6 +193,10 @@
         <h3>📋 Prediction Results</h3>
         <div id="prediction-info"></div>
         <div id="landing-stats"></div>
+      </div>
+      <div id="sites-detail" class="hidden">
+        <h3>📍 Sites Details</h3>
+        <div id="sites-detail-content"></div>
       </div>
     </div>
   </div>

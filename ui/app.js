@@ -3,6 +3,14 @@ let map, heatLayer, ascentLine, descentLine, launchMarker, burstMarker, landingM
 let currentWeatherFile = null;
 let currentWeatherRows = [];
 
+// Sites state
+let sitesMarkers = [];
+let sitesHeatLayers = [];
+let sitesTrajectoryLayers = [];
+let activeSiteIdx = -1;
+let currentSitesData = null;
+const SITE_COLORS = ['#4caf50', '#ff9800', '#f44336'];
+
 // Init map
 function initMap() {
   map = L.map('map', {
@@ -45,6 +53,37 @@ function initMap() {
     return div;
   };
   legend.addTo(map);
+
+  // Map click — sets lat/lon for active tab
+  map.on('click', function(e) {
+    var lat = e.latlng.lat.toFixed(4);
+    var lng = e.latlng.lng.toFixed(4);
+    var page = document.querySelector('.nav-btn.active');
+    if (!page) return;
+    switch (page.dataset.page) {
+      case 'weather':
+        document.getElementById('weather-lat').value = lat;
+        document.getElementById('weather-lon').value = lng;
+        break;
+      case 'predict':
+        document.getElementById('pred-lat').value = lat;
+        document.getElementById('pred-lon').value = lng;
+        break;
+      case 'sites':
+        document.getElementById('sites-lat').value = lat;
+        document.getElementById('sites-lon').value = lng;
+        document.getElementById('sites-results-section').style.display = 'none';
+        document.getElementById('sites-detail').classList.add('hidden');
+        clearSitesOverlays();
+        currentSitesData = null;
+        if (window._sitesCenterMarker) map.removeLayer(window._sitesCenterMarker);
+        window._sitesCenterMarker = L.circleMarker([lat, lng], {
+          color: '#4fc3f7', fillColor: '#4fc3f7', fillOpacity: 0.8, radius: 8,
+        }).addTo(map);
+        window._sitesCenterMarker.bindPopup('Center: ' + lat + ', ' + lng).openPopup();
+        break;
+    }
+  });
 
   // Get user location
   if (navigator.geolocation) {
@@ -453,10 +492,242 @@ function clearMapOverlays() {
   heatLayer.setLatLngs([]);
 }
 
+// ---------- BEST LAUNCH SITES ----------
+
+function numberedIcon(num, color) {
+  return L.divIcon({
+    html: '<div style="width:32px;height:32px;border-radius:50%;background:' + color + ';color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,0.4);border:2px solid #fff;">' + num + '</div>',
+    className: '',
+    iconSize: [32, 32],
+    iconAnchor: [16, 16],
+    popupAnchor: [0, -18],
+  });
+}
+
+async function findBestSites() {
+  console.log('findBestSites called');
+  var lat = parseFloat(document.getElementById('sites-lat').value);
+  var lon = parseFloat(document.getElementById('sites-lon').value);
+  var radius = parseFloat(document.getElementById('sites-radius').value);
+  var ascent = parseFloat(document.getElementById('sites-ascent').value) || 5.0;
+  var burst = parseFloat(document.getElementById('sites-burst').value) || 30000;
+  var descent = parseFloat(document.getElementById('sites-descent').value) || 5.0;
+
+  if (isNaN(lat) || isNaN(lon)) {
+    showToast('Click on the map to select a center point!', 'warning');
+    return;
+  }
+  if (isNaN(radius) || radius < 1 || radius > 200) {
+    showToast('Radius must be between 1 and 200 km', 'warning');
+    return;
+  }
+
+  var btn = document.getElementById('btn-find-sites');
+  var status = document.getElementById('sites-status');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Searching (fetching weather + predictions)...';
+  status.innerHTML = '';
+  document.getElementById('sites-results-section').style.display = 'none';
+  document.getElementById('sites-detail').classList.add('hidden');
+  clearSitesOverlays();
+  currentSitesData = null;
+
+  try {
+    console.log('Fetching /api/v1/best_launch_sites...');
+    var resp = await fetch('/api/v1/best_launch_sites', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        latitude: lat, longitude: lon, radius_km: radius,
+        ascent_rate: ascent, burst_altitude: burst, descent_rate: descent,
+      }),
+    });
+    var data = await resp.json();
+    console.log('API response:', data.status);
+
+    if (data.status === 'error') {
+      showToast('Error: ' + (data.message || 'Unknown'), 'error');
+      status.innerHTML = '<p class="text-muted">Error: ' + data.message + '</p>';
+      return;
+    }
+
+    console.log('Processing', data.best_sites.length, 'sites');
+    currentSitesData = data.best_sites;
+    displaySitesResults(data.best_sites, data.candidates_evaluated);
+    document.getElementById('sites-results-section').style.display = 'block';
+    var hasPred = data.best_sites.some(function(s) { return s.prediction; });
+    document.getElementById('sites-legend').style.display = hasPred ? 'block' : 'none';
+
+    // Show in right panel
+    try {
+      var panel = document.getElementById('right-panel');
+      panel.classList.add('visible');
+      document.getElementById('sites-detail').classList.remove('hidden');
+      document.getElementById('weather-detail').classList.add('hidden');
+      document.getElementById('prediction-result').classList.add('hidden');
+      showSitesDetail(data.best_sites);
+    } catch (panelErr) {
+      console.error('Panel error:', panelErr);
+      showToast('Panel error: ' + panelErr.message, 'error');
+    }
+
+    showToast('Found ' + data.best_sites.length + ' best sites from ' + data.candidates_evaluated + ' candidates', 'success');
+  } catch (e) {
+    console.error('findBestSites error:', e);
+    showToast('Server error: ' + e.message, 'error');
+    status.innerHTML = '<p class="text-muted">Error: ' + e.message + '</p>';
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '🔍 Find Best Launch Sites';
+  }
+}
+
+function displaySitesResults(sites, evaluated) {
+  var container = document.getElementById('sites-results');
+  var labels = ['Best Choice', 'Second Choice', 'Third Choice'];
+  var html = '<p class="text-muted" style="margin-bottom:8px">Evaluated ' + evaluated + ' candidate points</p>';
+
+  sites.forEach(function(site, i) {
+    var hasPred = site.prediction && site.prediction.heatmap && site.prediction.heatmap.length > 0;
+    html += '<div class="site-card" style="border-left-color:' + SITE_COLORS[i] + '">';
+    html += '<div class="rank" style="color:' + SITE_COLORS[i] + '">#' + (i + 1) + ' - ' + labels[i] + '</div>';
+    html += '<div class="coords">' + site.latitude + ', ' + site.longitude + '</div>';
+    html += '<div class="distance">' + site.distance_km + ' km from center</div>';
+    html += '<div class="score" style="color:' + SITE_COLORS[i] + '">Score: ' + site.score + '</div>';
+    html += '<div class="reasons">' + site.reasons + '</div>';
+    if (hasPred) {
+      html += '<button class="btn-sites-heat" style="background:' + SITE_COLORS[i] + '" onclick="toggleSiteHeatmap(' + i + ')">Show Heatmap</button>';
+    }
+    html += '</div>';
+  });
+  container.innerHTML = html;
+
+  // Draw numbered markers on map
+  clearSitesOverlays();
+  sites.forEach(function(site, i) {
+    var m = L.marker([site.latitude, site.longitude], {
+      icon: numberedIcon(i + 1, SITE_COLORS[i]),
+    }).addTo(map);
+    m.bindPopup(
+      '<b>#' + (i + 1) + ' Launch Site</b><br/>' +
+      'Score: ' + site.score + '<br/>' +
+      site.latitude + ', ' + site.longitude + '<br/>' +
+      site.distance_km + ' km from center<br/>' +
+      site.reasons
+    );
+    m.siteIdx = i;
+    m.on('click', function() { toggleSiteHeatmap(this.siteIdx); });
+    sitesMarkers.push(m);
+  });
+
+  var allPoints = sites.map(function(s) { return [s.latitude, s.longitude]; });
+  if (allPoints.length) {
+    map.fitBounds(L.latLngBounds(allPoints).pad(0.3));
+  }
+}
+
+function showSitesDetail(sites) {
+  var container = document.getElementById('sites-detail-content');
+  var html = '';
+  sites.forEach(function(site, i) {
+    var hasPred = site.prediction && site.prediction.ideal;
+    html += '<div class="stat-card" style="border-left-color:' + SITE_COLORS[i] + '">';
+    html += '<div class="label" style="color:' + SITE_COLORS[i] + ';font-weight:700">#' + (i + 1) + ' — Score: ' + site.score + '</div>';
+    html += '<div class="value" style="font-size:0.9em">' + site.latitude + ', ' + site.longitude + '</div>';
+    html += '<div class="label" style="margin-top:4px">' + site.distance_km + ' km from center</div>';
+    if (hasPred) {
+      var landing = site.prediction.ideal.landing;
+      html += '<div class="label">Landing: ' + landing.latitude.toFixed(4) + ', ' + landing.longitude.toFixed(4) + '</div>';
+      html += '<div class="label">' + site.prediction.ensemble_count + ' ensemble runs</div>';
+    }
+    html += '</div>';
+  });
+  container.innerHTML = html;
+}
+
+function toggleSiteHeatmap(idx) {
+  if (!currentSitesData || !currentSitesData[idx]) return;
+  var site = currentSitesData[idx];
+  if (!site.prediction || !site.prediction.heatmap || !site.prediction.heatmap.length) {
+    showToast('No prediction data for site #' + (idx + 1), 'warning');
+    return;
+  }
+
+  // Toggle if already showing
+  if (activeSiteIdx === idx && sitesHeatLayers[idx] && map.hasLayer(sitesHeatLayers[idx])) {
+    removeSiteHeatmap();
+    return;
+  }
+
+  // Remove previous
+  removeSiteHeatmap();
+  activeSiteIdx = idx;
+
+  // Heatmap layer
+  var hl = L.heatLayer(site.prediction.heatmap, {
+    radius: 20, blur: 12, maxZoom: 10, max: 1.0,
+    gradient: {
+      0.0: SITE_COLORS[idx] + '00',
+      0.3: SITE_COLORS[idx] + '66',
+      0.6: SITE_COLORS[idx] + 'aa',
+      1.0: SITE_COLORS[idx],
+    },
+  }).addTo(map);
+  sitesHeatLayers[idx] = hl;
+
+  // Trajectory lines
+  var ideal = site.prediction.ideal;
+  if (ideal && ideal.ascent && ideal.ascent.length) {
+    var coords = ideal.ascent.map(function(p) { return [p.latitude, p.longitude]; });
+    var line = L.polyline(coords, { color: SITE_COLORS[idx], weight: 2, opacity: 0.5, dashArray: '4, 4' }).addTo(map);
+    sitesTrajectoryLayers.push(line);
+  }
+  if (ideal && ideal.descent && ideal.descent.length) {
+    var coords = ideal.descent.map(function(p) { return [p.latitude, p.longitude]; });
+    var line = L.polyline(coords, { color: SITE_COLORS[idx], weight: 2, opacity: 0.5, dashArray: '2, 6' }).addTo(map);
+    sitesTrajectoryLayers.push(line);
+  }
+  if (ideal && ideal.landing) {
+    var m = L.circleMarker([ideal.landing.latitude, ideal.landing.longitude], {
+      color: SITE_COLORS[idx], fillColor: SITE_COLORS[idx], fillOpacity: 0.9, radius: 6,
+    }).addTo(map);
+    m.bindPopup('<b>#' + (idx + 1) + ' Predicted Landing</b>');
+    sitesTrajectoryLayers.push(m);
+  }
+  if (ideal && ideal.burst) {
+    var m = L.circleMarker([ideal.burst.latitude, ideal.burst.longitude], {
+      color: '#fff', fillColor: SITE_COLORS[idx], fillOpacity: 0.7, radius: 5,
+    }).addTo(map);
+    m.bindPopup('<b>#' + (idx + 1) + ' Burst</b><br>' + ideal.burst.altitude.toLocaleString() + ' m');
+    sitesTrajectoryLayers.push(m);
+  }
+
+  showToast('Showing landing heatmap for site #' + (idx + 1), 'info');
+}
+
+function removeSiteHeatmap() {
+  sitesHeatLayers.forEach(function(l) { if (l && map.hasLayer(l)) map.removeLayer(l); });
+  sitesHeatLayers = [];
+  sitesTrajectoryLayers.forEach(function(l) { map.removeLayer(l); });
+  sitesTrajectoryLayers = [];
+  activeSiteIdx = -1;
+}
+
+function clearSitesOverlays() {
+  removeSiteHeatmap();
+  sitesMarkers.forEach(function(m) { map.removeLayer(m); });
+  sitesMarkers = [];
+  if (window._sitesCenterMarker) {
+    map.removeLayer(window._sitesCenterMarker);
+    window._sitesCenterMarker = null;
+  }
+}
+
 // Init
 document.addEventListener('DOMContentLoaded', () => {
   initMap();
   loadWeatherList();
+  document.getElementById('btn-find-sites').addEventListener('click', findBestSites);
   // Auto-refresh weather list every 30s
   setInterval(loadWeatherList, 30000);
 });

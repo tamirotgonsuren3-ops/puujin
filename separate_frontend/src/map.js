@@ -37,7 +37,26 @@ export function initMap() {
   map.on('click', (e) => {
     const lat = e.latlng.lat.toFixed(4);
     const lng = e.latlng.lng.toFixed(4);
-    if (onSitesClick) onSitesClick(lat, lng);
+    const active = document.querySelector('.nav-btn.active');
+    if (active) {
+      switch (active.dataset.page) {
+        case 'weather':
+          document.getElementById('weather-lat').value = lat;
+          document.getElementById('weather-lon').value = lng;
+          break;
+        case 'predict':
+          document.getElementById('pred-lat').value = lat;
+          document.getElementById('pred-lon').value = lng;
+          break;
+        case 'sites':
+          document.getElementById('sites-lat').value = lat;
+          document.getElementById('sites-lon').value = lng;
+          document.getElementById('sites-results-section').style.display = 'none';
+          clearSitesMarkers();
+          if (onSitesClick) onSitesClick(lat, lng);
+          break;
+      }
+    }
     setClickMarker(e.latlng.lat, e.latlng.lng);
   });
 

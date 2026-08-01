@@ -125,6 +125,21 @@ select { cursor: pointer; }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* Site cards */
+#sites-results .site-card {
+  background: #16213e; border-radius: 8px; padding: 12px; margin-bottom: 10px;
+  border-left: 3px solid #4fc3f7;
+}
+#sites-results .site-card .rank { font-size: 0.78em; font-weight: 700; }
+#sites-results .site-card .coords { font-size: 0.9em; font-weight: 600; margin: 4px 0; }
+#sites-results .site-card .score { font-size: 0.82em; font-weight: 600; }
+#sites-results .site-card .reasons { font-size: 0.78em; color: #aaa; margin-top: 4px; }
+#sites-results .site-card .distance { font-size: 0.78em; color: #888; }
+#sites-results .btn-sites-heat {
+  margin-top:6px; padding:4px 12px; border:none; border-radius:4px;
+  cursor:pointer; font-size:11px; font-weight:600; color:#fff;
+}
+
 /* Map legend */
 .legend {
   background: white; padding: 10px 14px; border-radius: 8px;

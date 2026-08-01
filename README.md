@@ -101,6 +101,63 @@ The included `docker-compose.yml` runs the full stack (downloader, predictor API
 docker-compose up
 ```
 
+## Frontend (separate_frontend)
+
+A standalone single-page frontend app built with Vite + vanilla JS + Leaflet.
+It connects to the Tawhiri API and provides Weather, Prediction, and Best Launch Sites tabs.
+
+### Run (development)
+
+```bash
+cd separate_frontend
+npm install
+npm run dev
+```
+
+Opens at `http://localhost:4000`. API requests are proxied to `http://localhost:5000`.
+
+### Build (production)
+
+```bash
+cd separate_frontend
+npm run build
+```
+
+Static files are output to `separate_frontend/dist/`.
+
+### Deploy (Cloudflare Pages)
+
+1. Go to **Cloudflare Dashboard → Pages → Create a project**
+2. Connect your Git repository (or use **Direct Upload**)
+3. Configure build settings:
+
+   | Setting          | Value                                      |
+   |------------------|--------------------------------------------|
+   | Build command    | `cd separate_frontend && npm install && npm run build` |
+   | Build output     | `separate_frontend/dist`                   |
+   | Root directory   | *(leave empty / project root)*             |
+
+4. Click **Save and Deploy**
+
+### Deploy (Netlify)
+
+- **Base directory:** `separate_frontend`
+- **Build command:** `npm run build`
+- **Publish directory:** `dist`
+
+### Deploy (Vercel)
+
+- **Framework preset:** Vite
+- **Root directory:** `separate_frontend`
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+
+### API proxy note
+
+In production (Cloudflare Pages, etc.), the frontend expects the Tawhiri API
+at the same origin under `/api/v1/`. If your API is hosted elsewhere, update
+`src/api.js` or set up a rewrite rule in your hosting platform.
+
 ## License
 
 Tawhiri is Copyright 2014 (see AUTHORS & individual files) and licensed under
