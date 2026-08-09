@@ -235,6 +235,43 @@ def _extract_parameter(data, parameter, cast, default=None, ignore=False,
     return result
 
 
+def _tuning_params(data, ensemble_default=200):
+    """
+    Parse (and clamp) the user-tunable ensemble / probability parameters from
+    the request body. All values fall back to sensible defaults when missing.
+    """
+    def _num(key, default, lo, hi):
+        try:
+            v = float(data.get(key, default))
+        except (TypeError, ValueError):
+            v = default
+        return min(max(v, lo), hi)
+
+    def _int(key, default, lo, hi):
+        return int(round(_num(key, default, lo, hi)))
+
+    return {
+        "n": _int("ensemble_size", ensemble_default, 20, 2000),
+        "ascent_sigma_percent": _num("ascent_sigma_percent", 10.0, 0, 50),
+        "burst_sigma_m": _num("burst_sigma_m", 500.0, 0, 5000),
+        "descent_sigma_percent": _num("descent_sigma_percent", 10.0, 0, 50),
+        "wind_sigma_percent": _num("wind_sigma_percent", 0.0, 0, 50),
+        "heatmap_sigma_km": _num("heatmap_sigma_km", 3.0, 0.5, 20),
+        "zone_radius_km": _num("zone_radius_km", 12.0, 1, 100),
+        "max_zones": _int("max_zones", 3, 1, 5),
+    }
+
+
+def _tuning_to_ensemble(tp):
+    return {
+        "n": tp["n"],
+        "ascent_sigma": tp["ascent_sigma_percent"] / 100.0,
+        "burst_sigma_m": tp["burst_sigma_m"],
+        "descent_sigma": tp["descent_sigma_percent"] / 100.0,
+        "wind_sigma": tp["wind_sigma_percent"] / 100.0,
+    }
+
+
 # Response ####################################################################
 def run_prediction(req):
     """
@@ -493,6 +530,9 @@ def predict():
         burst_altitude = float(data.get("burst_altitude", 30000.0))
         descent_rate = float(data.get("descent_rate", 5.0))
 
+        tp = _tuning_params(data, ensemble_default=200)
+        ensemble_kwargs = _tuning_to_ensemble(tp)
+
         interpolator = weather_module.WindInterpolator(weather_rows)
 
         ideal = predictor_module.predict_trajectory(
@@ -501,9 +541,10 @@ def predict():
 
         ensemble = predictor_module.run_ensemble(
             weather_rows, launch_lat, launch_lon, launch_time,
-            ascent_rate, burst_altitude, descent_rate, n=200)
+            ascent_rate, burst_altitude, descent_rate, **ensemble_kwargs)
 
-        heatmap = predictor_module.format_heatmap_data(ensemble)
+        heatmap = predictor_module.format_heatmap_data(
+            ensemble, sigma_km=tp["heatmap_sigma_km"])
 
         g.request_complete_time = time.time()
 
@@ -513,6 +554,11 @@ def predict():
             "ensemble_count": len(ensemble),
             "heatmap": heatmap,
             "landing_points": predictor_module.format_landing_points(ensemble),
+            "landing_stats": predictor_module.landing_stats(ensemble),
+            "landing_probabilities": predictor_module.compute_landing_probabilities(
+                ensemble, max_zones=tp["max_zones"],
+                zone_radius_km=tp["zone_radius_km"]),
+            "tuning": tp,
             "metadata": {
                 "start_datetime": _timestamp_to_rfc3339(g.request_start_time),
                 "complete_datetime": _timestamp_to_rfc3339(g.request_complete_time),
@@ -601,6 +647,8 @@ def best_launch_sites():
         radius_km = float(data.get("radius_km", 10))
         if radius_km < 1 or radius_km > 200:
             return jsonify({"error": "radius_km must be between 1 and 200"}), 400
+        tp = _tuning_params(data, ensemble_default=50)
+        ensemble_kwargs = _tuning_to_ensemble(tp)
         candidates = _generate_candidate_points(lat, lon, radius_km)
         all_sites = []
         for idx, (clat, clon) in enumerate(candidates):
@@ -646,8 +694,9 @@ def best_launch_sites():
                     ascent_rate, burst_altitude, descent_rate)
                 ensemble = predictor_module.run_ensemble(
                     site["weather_rows"], site["latitude"], site["longitude"], launch_time,
-                    ascent_rate, burst_altitude, descent_rate, n=50)
-                heatmap = predictor_module.format_heatmap_data(ensemble)
+                    ascent_rate, burst_altitude, descent_rate, **ensemble_kwargs)
+                heatmap = predictor_module.format_heatmap_data(
+                    ensemble, sigma_km=tp["heatmap_sigma_km"])
                 best_sites.append({
                     "latitude": round(site["latitude"], 4),
                     "longitude": round(site["longitude"], 4),
@@ -657,8 +706,12 @@ def best_launch_sites():
                     "prediction": {
                         "ideal": ideal,
                         "ensemble_count": len(ensemble),
-                        "heatmap": heatmap[:200],
+                        "heatmap": heatmap[:500],
                         "landing_points": predictor_module.format_landing_points(ensemble),
+                        "landing_stats": predictor_module.landing_stats(ensemble),
+                        "landing_probabilities": predictor_module.compute_landing_probabilities(
+                            ensemble, max_zones=tp["max_zones"],
+                            zone_radius_km=tp["zone_radius_km"]),
                     },
                 })
             except Exception as e:
@@ -677,6 +730,7 @@ def best_launch_sites():
             "center_longitude": lon,
             "radius_km": radius_km,
             "candidates_evaluated": len(all_sites),
+            "tuning": tp,
             "best_sites": best_sites,
         })
     except Exception as e:

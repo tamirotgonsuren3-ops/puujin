@@ -112,6 +112,50 @@
                 </select>
               </div>
             </div>
+            <details class="tuning-details">
+              <summary>Probability Tuning</summary>
+              <p class="text-muted" style="font-size:11px">Adjust how the Monte-Carlo landing probability is computed. Higher variability = wider uncertainty.</p>
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label>Ensemble Runs</label>
+                  <input type="number" id="pred-ensemble" value="200" min="20" max="2000" step="20" />
+                </div>
+                <div class="form-group flex-1">
+                  <label>Ascent Var. (%)</label>
+                  <input type="number" id="pred-ascent-sigma" value="10" min="0" max="50" step="1" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label>Burst Var. (m)</label>
+                  <input type="number" id="pred-burst-sigma" value="500" min="0" max="5000" step="50" />
+                </div>
+                <div class="form-group flex-1">
+                  <label>Descent Var. (%)</label>
+                  <input type="number" id="pred-descent-sigma" value="10" min="0" max="50" step="1" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label>Wind Unc. (%)</label>
+                  <input type="number" id="pred-wind-sigma" value="0" min="0" max="50" step="1" />
+                </div>
+                <div class="form-group flex-1">
+                  <label>Heatmap Smoothing (km)</label>
+                  <input type="number" id="pred-heat-sigma" value="3" min="0.5" max="20" step="0.5" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label>Zone Radius (km)</label>
+                  <input type="number" id="pred-zone-radius" value="12" min="1" max="100" step="1" />
+                </div>
+                <div class="form-group flex-1">
+                  <label>Max Zones</label>
+                  <input type="number" id="pred-max-zones" value="3" min="1" max="5" step="1" />
+                </div>
+              </div>
+            </details>
             <button id="btn-predict" class="btn btn-primary" onclick="runPrediction()">
               🎯 Predict Location
             </button>
@@ -152,6 +196,29 @@
                 <input type="number" id="sites-descent" value="5.0" step="0.1" min="0.1" />
               </div>
             </div>
+            <details class="tuning-details">
+              <summary>Probability Tuning</summary>
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label>Ensemble / Site</label>
+                  <input type="number" id="sites-ensemble" value="50" min="20" max="500" step="10" />
+                </div>
+                <div class="form-group flex-1">
+                  <label>Wind Unc. (%)</label>
+                  <input type="number" id="sites-wind-sigma" value="0" min="0" max="50" step="1" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label>Heatmap Smoothing (km)</label>
+                  <input type="number" id="sites-heat-sigma" value="3" min="0.5" max="20" step="0.5" />
+                </div>
+                <div class="form-group flex-1">
+                  <label>Zone Radius (km)</label>
+                  <input type="number" id="sites-zone-radius" value="12" min="1" max="100" step="1" />
+                </div>
+              </div>
+            </details>
             <button id="btn-find-sites" class="btn btn-primary">
               🔍 Find Best Launch Sites
             </button>

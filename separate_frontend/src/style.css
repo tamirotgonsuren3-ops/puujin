@@ -106,3 +106,14 @@ select { cursor: pointer; }
 }
 #prediction-status .stat-card .label { font-size: 0.78em; color: #888; }
 #prediction-status .stat-card .value { font-size: 0.95em; font-weight: 600; }
+
+/* Probability tuning */
+.tuning-details {
+  background: #16213e; border: 1px solid #2a2a4a; border-radius: 8px;
+  padding: 8px 10px; margin: 10px 0;
+}
+.tuning-details summary {
+  cursor: pointer; font-weight: 600; font-size: 0.85em; color: #4fc3f7;
+}
+.tuning-details .form-group label { font-size: 0.72em; }
+.tuning-details input { padding: 5px 6px; font-size: 0.8em; }

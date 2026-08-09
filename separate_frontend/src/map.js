@@ -5,6 +5,27 @@ let onSitesClick = null;
 
 const COLORS = ['#4caf50', '#ff9800', '#f44336'];
 
+function sigmaToRadius(sigma) {
+  return Math.min(45, Math.max(15, Math.round(sigma * 8)));
+}
+function sigmaToBlur(radius) {
+  return Math.max(8, Math.round(radius * 0.6));
+}
+function predHeatRadius() {
+  const sigma = parseFloat(document.getElementById('pred-heat-sigma').value) || 3.0;
+  return sigmaToRadius(sigma);
+}
+function predHeatBlur() {
+  return sigmaToBlur(predHeatRadius());
+}
+function siteHeatRadius() {
+  const sigma = parseFloat(document.getElementById('sites-heat-sigma').value) || 3.0;
+  return sigmaToRadius(sigma);
+}
+function siteHeatBlur() {
+  return sigmaToBlur(siteHeatRadius());
+}
+
 export function initMap() {
   map = L.map('map', {
     center: [47.92, 106.92],
@@ -147,8 +168,8 @@ export function showSiteHeatmap(siteData, idx) {
   activeHeatIdx = idx;
 
   const hl = L.heatLayer(siteData.prediction.heatmap, {
-    radius: 20,
-    blur: 12,
+    radius: siteHeatRadius(),
+    blur: siteHeatBlur(),
     maxZoom: 10,
     max: 1.0,
     gradient: {
@@ -208,6 +229,22 @@ export function drawPrediction(ideal, launchLat, launchLon, heatmapData) {
   clearHeatmaps();
   clearSitesMarkers();
 
+  if (heatmapData && heatmapData.length > 0) {
+    const hl = L.heatLayer(heatmapData, {
+      radius: predHeatRadius(),
+      blur: predHeatBlur(),
+      maxZoom: 10,
+      max: 1.0,
+      gradient: {
+        0.0: '#00ff00',
+        0.25: '#ffff00',
+        0.5: '#ff8800',
+        0.75: '#ff4400',
+        1.0: '#ff0000',
+      },
+    }).addTo(map);
+    trajectoryLayers.push(hl);
+  }
   if (launchLat && launchLon) {
     const m = L.circleMarker([launchLat, launchLon], {
       color: '#2196f3', fillColor: '#2196f3', fillOpacity: 0.8, radius: 10,

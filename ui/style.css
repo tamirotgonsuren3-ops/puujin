@@ -147,3 +147,15 @@ select { cursor: pointer; }
 }
 .legend h4 { margin-bottom: 4px; font-size: 0.9em; }
 .legend-gradient { height: 14px; width: 160px; border-radius: 3px; margin: 4px 0; }
+
+/* Probability tuning */
+.tuning-details {
+  background: #16213e; border: 1px solid #2a2a4a; border-radius: 8px;
+  padding: 8px 10px; margin: 10px 0;
+}
+.tuning-details summary {
+  cursor: pointer; font-weight: 600; font-size: 0.85em; color: #4fc3f7;
+}
+.tuning-details .form-group label { font-size: 0.72em; }
+.tuning-details input { padding: 5px 6px; font-size: 0.8em; }
+.zone-row { background: #f8f9fa; border-radius: 6px; padding: 8px; }

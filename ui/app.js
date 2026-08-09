@@ -342,6 +342,14 @@ async function runPrediction() {
         ascent_rate: ascentRate,
         burst_altitude: burstAlt,
         descent_rate: descentRate,
+        ensemble_size: parseInt(document.getElementById('pred-ensemble').value) || 200,
+        ascent_sigma_percent: parseFloat(document.getElementById('pred-ascent-sigma').value),
+        burst_sigma_m: parseFloat(document.getElementById('pred-burst-sigma').value),
+        descent_sigma_percent: parseFloat(document.getElementById('pred-descent-sigma').value),
+        wind_sigma_percent: parseFloat(document.getElementById('pred-wind-sigma').value),
+        heatmap_sigma_km: parseFloat(document.getElementById('pred-heat-sigma').value),
+        zone_radius_km: parseFloat(document.getElementById('pred-zone-radius').value),
+        max_zones: parseInt(document.getElementById('pred-max-zones').value) || 3,
       }),
     });
     const data = await resp.json();
@@ -397,7 +405,29 @@ function showPredictionResult(data, launchLat, launchLon) {
   `;
 
   // Landing stats
-  if (data.landing_points && data.landing_points.length > 0) {
+  const stats = document.getElementById('landing-stats');
+  if (data.landing_stats) {
+    const ls = data.landing_stats;
+    stats.innerHTML = `
+      <h4>Landing Statistics</h4>
+      <div class="stat-card">
+        <div class="label">Mean Landing Point</div>
+        <div class="value">${ls.mean_latitude}, ${ls.mean_longitude}</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Std Deviation (Lat/Lon)</div>
+        <div class="value">±${ls.std_latitude.toFixed(4)}° / ±${ls.std_longitude.toFixed(4)}°</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">95% Containment Radius</div>
+        <div class="value">~${ls.radius_km_95} km</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">99% Containment Radius</div>
+        <div class="value">~${ls.radius_km_99} km</div>
+      </div>
+    `;
+  } else if (data.landing_points && data.landing_points.length > 0) {
     const lats = data.landing_points.map(p => p.latitude);
     const lons = data.landing_points.map(p => p.longitude);
     const meanLat = lats.reduce((a, b) => a + b, 0) / lats.length;
@@ -405,7 +435,6 @@ function showPredictionResult(data, launchLat, launchLon) {
     const stdLat = Math.sqrt(lats.reduce((s, v) => s + (v - meanLat) ** 2, 0) / lats.length);
     const stdLon = Math.sqrt(lons.reduce((s, v) => s + (v - meanLon) ** 2, 0) / lons.length);
 
-    const stats = document.getElementById('landing-stats');
     stats.innerHTML = `
       <h4>Landing Statistics</h4>
       <div class="stat-card">
@@ -423,12 +452,40 @@ function showPredictionResult(data, launchLat, launchLon) {
     `;
   }
 
+  // Most probable landing areas
+  const probs = data.landing_probabilities;
+  if (probs && probs.zones && probs.zones.length > 0) {
+    const zoneColors = ['#e74c3c', '#e67e22', '#f1c40f', '#27ae60', '#2980b9'];
+    let zoneHtml = `<h4>Most Probable Landing Areas</h4>`;
+    probs.zones.forEach((z, i) => {
+      const color = zoneColors[i] || '#888';
+      zoneHtml += `
+        <div class="zone-row" style="margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px">
+            <span style="font-weight:700;color:${color}">#${i + 1} — ${z.probability}%</span>
+            <span class="text-muted">${z.landing_count} runs · r≈${z.radius_km} km</span>
+          </div>
+          <div style="background:#2a2a3e;border-radius:4px;height:10px;overflow:hidden">
+            <div style="height:100%;width:${z.probability}%;background:${color}"></div>
+          </div>
+          <div style="font-size:11px;color:#aaa;margin-top:2px">${z.latitude}, ${z.longitude}</div>
+        </div>`;
+    });
+    stats.innerHTML += zoneHtml;
+  }
+
   // Draw on map
-  drawPrediction(ideal, data.launch_lat || launchLat, data.launch_lon || launchLon, data.heatmap);
+  drawPrediction(ideal, data.launch_lat || launchLat, data.launch_lon || launchLon, data.heatmap,
+                 data.tuning && data.tuning.heatmap_sigma_km);
 }
 
-function drawPrediction(ideal, launchLat, launchLon, heatmapData) {
+function drawPrediction(ideal, launchLat, launchLon, heatmapData, heatSigmaKm) {
   clearMapOverlays();
+
+  // Scale heat layer to the requested smoothing
+  const sigma = parseFloat(heatSigmaKm) || 3.0;
+  const radius = Math.min(45, Math.max(15, Math.round(sigma * 8)));
+  heatLayer.setOptions({ radius: radius, blur: Math.max(8, Math.round(radius * 0.6)) });
 
   // Launch marker
   launchMarker = L.circleMarker([launchLat, launchLon], {
@@ -540,6 +597,10 @@ async function findBestSites() {
       body: JSON.stringify({
         latitude: lat, longitude: lon, radius_km: radius,
         ascent_rate: ascent, burst_altitude: burst, descent_rate: descent,
+        ensemble_size: parseInt(document.getElementById('sites-ensemble').value) || 50,
+        wind_sigma_percent: parseFloat(document.getElementById('sites-wind-sigma').value),
+        heatmap_sigma_km: parseFloat(document.getElementById('sites-heat-sigma').value),
+        zone_radius_km: parseFloat(document.getElementById('sites-zone-radius').value),
       }),
     });
     var data = await resp.json();
@@ -639,6 +700,19 @@ function showSitesDetail(sites) {
       var landing = site.prediction.ideal.landing;
       html += '<div class="label">Landing: ' + landing.latitude.toFixed(4) + ', ' + landing.longitude.toFixed(4) + '</div>';
       html += '<div class="label">' + site.prediction.ensemble_count + ' ensemble runs</div>';
+      var ls = site.prediction.landing_stats;
+      if (ls) {
+        html += '<div class="label" style="margin-top:4px">95% containment: ~' + ls.radius_km_95 + ' km</div>';
+      }
+      var probs = site.prediction.landing_probabilities;
+      if (probs && probs.zones && probs.zones.length) {
+        html += '<div style="margin-top:6px;font-size:11px">';
+        probs.zones.forEach(function(z, zi) {
+          html += '<div style="display:flex;justify-content:space-between">' +
+            '<span>Zone #' + (zi + 1) + '</span><span style="font-weight:700">' + z.probability + '%</span></div>';
+        });
+        html += '</div>';
+      }
     }
     html += '</div>';
   });
@@ -664,8 +738,10 @@ function toggleSiteHeatmap(idx) {
   activeSiteIdx = idx;
 
   // Heatmap layer
+  var sigma = parseFloat(document.getElementById('sites-heat-sigma').value) || 3.0;
+  var radius = Math.min(45, Math.max(15, Math.round(sigma * 8)));
   var hl = L.heatLayer(site.prediction.heatmap, {
-    radius: 20, blur: 12, maxZoom: 10, max: 1.0,
+    radius: radius, blur: Math.max(8, Math.round(radius * 0.6)), maxZoom: 10, max: 1.0,
     gradient: {
       0.0: SITE_COLORS[idx] + '00',
       0.3: SITE_COLORS[idx] + '66',

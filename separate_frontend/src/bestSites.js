@@ -31,15 +31,21 @@ async function onFindSites() {
     showToast('Radius must be between 1 and 200 km', 'warning');
     return;
   }
+  const tuning = {
+    ensemble_size: parseInt(document.getElementById('sites-ensemble').value) || 50,
+    wind_sigma_percent: parseFloat(document.getElementById('sites-wind-sigma').value),
+    heatmap_sigma_km: parseFloat(document.getElementById('sites-heat-sigma').value),
+    zone_radius_km: parseFloat(document.getElementById('sites-zone-radius').value),
+  };
   const btn = document.getElementById('btn-find-sites');
   const status = document.getElementById('sites-status');
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Searching (fetching weather for 12 points + 50 ensemble predictions per top site)...';
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Searching (fetching weather for 12 points + ensemble predictions per top site)...';
   status.innerHTML = '';
   document.getElementById('sites-results-section').style.display = 'none';
   clearSitesMarkers();
   currentSitesData = null;
   try {
-    const data = await findBestSites(lat, lon, radius, ascent, burst, descent);
+    const data = await findBestSites(lat, lon, radius, ascent, burst, descent, tuning);
     if (data.status === 'error') {
       showToast('Error: ' + (data.message || 'Unknown'), 'error');
       status.innerHTML = `<p class="text-muted">Error: ${data.message}</p>`;
@@ -87,6 +93,19 @@ function renderResults(sites, evaluated) {
         html += `<div class="reasons" style="margin-top:4px">Landing: ${landing.latitude.toFixed(4)}, ${landing.longitude.toFixed(4)}</div>`;
       }
       html += `<div class="reasons">${p.ensemble_count} ensemble runs</div>`;
+      if (p.landing_stats) {
+        html += `<div class="reasons">95% containment: ~${p.landing_stats.radius_km_95} km</div>`;
+      }
+      if (p.landing_probabilities && p.landing_probabilities.zones && p.landing_probabilities.zones.length) {
+        const zoneColors = ['#e74c3c', '#e67e22', '#f1c40f', '#27ae60'];
+        html += `<div style="margin-top:6px;font-size:11px">`;
+        p.landing_probabilities.zones.forEach((z, zi) => {
+          html += `<div style="display:flex;justify-content:space-between">
+            <span>Zone #${zi + 1}</span>
+            <span style="font-weight:700;color:${zoneColors[zi] || '#888'}">${z.probability}%</span></div>`;
+        });
+        html += `</div>`;
+      }
       html += `<button class="btn-sm" onclick="window._toggleHeat(${i})" style="margin-top:6px;background:${colors[i]};color:#fff">Show Heatmap</button>`;
     } else if (site.prediction_error) {
       html += `<div class="reasons" style="color:#e74c3c">Prediction failed: ${site.prediction_error}</div>`;
