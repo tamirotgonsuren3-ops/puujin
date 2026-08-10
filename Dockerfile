@@ -8,7 +8,7 @@ RUN apt-get update && \
 
 WORKDIR /build
 COPY requirements.txt setup.py setup.cfg MANIFEST.in ./
-COPY tawhiri/ tawhiri/
+COPY skystream/ skystream/
 
 RUN pip install --no-cache-dir setuptools wheel Cython && \
     pip install --no-cache-dir --no-build-isolation -r requirements.txt && \
@@ -29,4 +29,4 @@ WORKDIR /app
 EXPOSE 8000/tcp
 
 ENTRYPOINT ["/usr/bin/tini", "--"]
-CMD ["gunicorn", "-b", "0.0.0.0:8000", "--worker-class", "gevent", "-w", "12", "tawhiri.api:app"]
+CMD ["gunicorn", "-b", "0.0.0.0:8000", "--worker-class", "gevent", "-w", "12", "skystream.api:app"]

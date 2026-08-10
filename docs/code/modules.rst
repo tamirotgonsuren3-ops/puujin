@@ -1,7 +1,7 @@
-tawhiri
+skystream
 =======
 
 .. toctree::
    :maxdepth: 4
 
-   tawhiri
+   skystream

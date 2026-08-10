@@ -1,0 +1,10 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "skystream-desktop",
+  "outputfilename": "skystream-desktop",
+  "wailsjsdir": "./frontend",
+  "author": {
+    "name": "TamirOtgonsuren3",
+    "email": "tamirotgonsuren3@gmail.com"
+  }
+}

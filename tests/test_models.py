@@ -1,26 +1,26 @@
 # Copyright 2014 (C) Adam Greig
 #
-# This file is part of Tawhiri.
+# This file is part of Skystream.
 #
-# Tawhiri is free software: you can redistribute it and/or modify
+# Skystream is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 #
-# Tawhiri is distributed in the hope that it will be useful,
+# Skystream is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with Tawhiri.  If not, see <http://www.gnu.org/licenses/>.
+# along with Skystream.  If not, see <http://www.gnu.org/licenses/>.
 
 from __future__ import print_function
 from nose.tools import assert_equal, assert_almost_equal
 from nose.tools import assert_true, assert_false
 from mock import patch, Mock
 
-from tawhiri import models, warnings
+from skystream import models, warnings
 
 
 class TestModels:
@@ -62,7 +62,7 @@ class TestModels:
                 assert_equal(_b, 0.0)
                 assert_almost_equal(rate, checks[sldr][alt])
 
-    @patch('tawhiri.interpolate.make_interpolator')
+    @patch('skystream.interpolate.make_interpolator')
     @patch('calendar.timegm')
     def test_wind_velocity(self, timegm, make_interpolator):
         ds = Mock()
@@ -148,12 +148,12 @@ class TestModels:
         t3.assert_called_with(3, 3, 3, 3)
         t3.return_value = False
 
-    @patch('tawhiri.models.make_linear_model')
-    @patch('tawhiri.models.make_constant_ascent')
-    @patch('tawhiri.models.make_wind_velocity')
-    @patch('tawhiri.models.make_burst_termination')
-    @patch('tawhiri.models.make_drag_descent')
-    @patch('tawhiri.models.make_elevation_data_termination')
+    @patch('skystream.models.make_linear_model')
+    @patch('skystream.models.make_constant_ascent')
+    @patch('skystream.models.make_wind_velocity')
+    @patch('skystream.models.make_burst_termination')
+    @patch('skystream.models.make_drag_descent')
+    @patch('skystream.models.make_elevation_data_termination')
     def test_standard_profile(self, elev, drag, burst, wind, const, linear):
         warns = warnings.WarningCounts()
         wind_ds = Mock()
@@ -175,11 +175,11 @@ class TestModels:
         assert_equal(model, (('linear', 'burst'), ('linear', 'elev')))
         assert not warns.any
 
-    @patch('tawhiri.models.make_linear_model')
-    @patch('tawhiri.models.make_constant_ascent')
-    @patch('tawhiri.models.make_wind_velocity')
-    @patch('tawhiri.models.make_burst_termination')
-    @patch('tawhiri.models.make_time_termination')
+    @patch('skystream.models.make_linear_model')
+    @patch('skystream.models.make_constant_ascent')
+    @patch('skystream.models.make_wind_velocity')
+    @patch('skystream.models.make_burst_termination')
+    @patch('skystream.models.make_time_termination')
     def test_float_profile(self, time, burst, wind, const, linear):
         warns = warnings.WarningCounts()
         wind_ds = Mock()

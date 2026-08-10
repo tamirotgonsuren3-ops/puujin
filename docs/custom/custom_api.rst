@@ -1,7 +1,7 @@
-Custom Tawhiri API
+Custom Skystream API
 ==================
 
-Custom Tawhiri는 기존 Tawhiri API를 확장하여 KIM(한국 통합 모델) 기상 데이터 지원과 매크로 예측 기능을 추가합니다.
+Custom Skystream는 기존 Skystream API를 확장하여 KIM(한국 통합 모델) 기상 데이터 지원과 매크로 예측 기능을 추가합니다.
 
 API 개요
 --------
@@ -356,7 +356,7 @@ API 엔드포인트
 KIM 모델 지원
 ~~~~~~~~~~~~~
 
-Custom Tawhiri는 KMA(기상청)에서 제공하는 KIM 모델 데이터를 지원합니다.
+Custom Skystream는 KMA(기상청)에서 제공하는 KIM 모델 데이터를 지원합니다.
 
 **요청 예시**:
 
@@ -438,13 +438,13 @@ KIM 데이터는 다음 단계로 처리됩니다:
              |
              v
    ┌─────────────────────────┐
-   │  Tawhiri 호환 데이터셋  │ ← /datasets/kim/ 저장
+   │  Skystream 호환 데이터셋  │ ← /datasets/kim/ 저장
    │  (Binary 형식)          │
    └─────────────────────────┘
              |
              v
    ┌─────────────────────────┐
-   │   Custom Tawhiri API   │ ← dataset=kim 매개변수
+   │   Custom Skystream API   │ ← dataset=kim 매개변수
    │   (dataset=kim)        │
    └─────────────────────────┘
              |
@@ -469,7 +469,7 @@ KIM 데이터는 다음 단계로 처리됩니다:
    - **보간**: KIM 격자 → GFS 호환 격자 (0.25° 해상도)
    - **변수 매핑**: 풍속(U,V), 온도, 습도, 기압
    - **시간 축**: UTC 기준 시간 정렬
-   - **출력**: Tawhiri 바이너리 형식
+   - **출력**: Skystream 바이너리 형식
 
 4. **API 통합**:
    - **매개변수**: ``dataset=kim`` 또는 ``dataset=latest``
@@ -588,7 +588,7 @@ KIM 데이터는 다음 단계로 처리됩니다:
 오류 처리
 ---------
 
-Custom Tawhiri는 다음 오류 유형을 반환합니다:
+Custom Skystream는 다음 오류 유형을 반환합니다:
 
 .. list-table::
    :header-rows: 1
@@ -694,6 +694,6 @@ Custom Tawhiri는 다음 오류 유형을 반환합니다:
 추가 정보
 ---------
 
-- `원본 Tawhiri 문서 <http://predict.cusf.co.uk/api/v1/>`_
+- `원본 Skystream 문서 <http://predict.cusf.co.uk/api/v1/>`_
 - `KMA 기상자료개방포털 <https://data.kma.go.kr/>`_
-- `tawhiri 프로젝트 GitHub <https://github.com/cuspaceflight/tawhiri>`_
+- `skystream 프로젝트 GitHub <https://github.com/cuspaceflight/skystream>`_

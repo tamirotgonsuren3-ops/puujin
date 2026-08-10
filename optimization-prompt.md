@@ -1,12 +1,12 @@
-# Tawhiri Balloon Prediction — Performance Optimization Prompt
+# Skystream Balloon Prediction — Performance Optimization Prompt
 
 ## Background
 
-Tawhiri is a high-altitude balloon landing prediction system. It downloads weather data from Open-Meteo API (GFS model, 15 pressure levels, 3-day forecast), then runs Monte Carlo ensemble predictions to estimate the balloon's trajectory and landing zone.
+Skystream is a high-altitude balloon landing prediction system. It downloads weather data from Open-Meteo API (GFS model, 15 pressure levels, 3-day forecast), then runs Monte Carlo ensemble predictions to estimate the balloon's trajectory and landing zone.
 
 The codebase has **two independent prediction pipelines**:
 
-1. **Original Tawhiri** — Uses global GRIB weather datasets (multi-GB), Cython extensions (`interpolate`, `solver`), and complex physics. Slow but accurate.
+1. **Original Skystream** — Uses global GRIB weather datasets (multi-GB), Cython extensions (`interpolate`, `solver`), and complex physics. Slow but accurate.
 
 2. **New custom pipeline** — Uses only user-selected location weather data (~1000 rows CSV from Open-Meteo API), with a simple trajectory integrator + Monte Carlo ensemble. Much lighter, but still had performance issues (which have since been partially addressed — see below).
 
@@ -14,7 +14,7 @@ The codebase has **two independent prediction pipelines**:
 
 The optimization focused on the **new custom pipeline** in these files:
 
-### `tawhiri/weather.py`
+### `skystream/weather.py`
 ```python
 class WindInterpolator:
     def __init__(self, rows):
@@ -85,7 +85,7 @@ def wind_at_altitude(rows, timestamp, altitude):
     return u, v
 ```
 
-### `tawhiri/predictor.py`
+### `skystream/predictor.py`
 ```python
 import math
 import random
@@ -94,7 +94,7 @@ import numpy as np
 from datetime import datetime, timezone
 from . import weather
 
-logger = logging.getLogger("tawhiri.predictor")
+logger = logging.getLogger("skystream.predictor")
 
 R = 6371009.0
 PI_180 = math.pi / 180.0
@@ -168,7 +168,7 @@ def run_ensemble(weather_rows, launch_lat, launch_lon, launch_time,
     return results
 ```
 
-### `tawhiri/api.py` (relevant endpoint)
+### `skystream/api.py` (relevant endpoint)
 ```python
 @app.route('/api/v{0}/predict'.format(API_VERSION), methods=['POST'])
 def predict():
@@ -223,7 +223,7 @@ Optimize this code **further** for speed while maintaining prediction accuracy.
 ### Constraints
 1. **Accuracy**: A prediction with exactly the same inputs should produce landing coordinates within ~1km of the current output. Small numerical differences from floating-point reordering are acceptable, but the physics must remain correct.
 2. **No external dependencies**: You may use numpy, scipy, Python standard library only. No new pip packages.
-3. **No code outside these files**: Only modify `tawhiri/weather.py`, `tawhiri/predictor.py`, and `tawhiri/api.py`.
+3. **No code outside these files**: Only modify `skystream/weather.py`, `skystream/predictor.py`, and `skystream/api.py`.
 4. **The `wind_at_altitude` legacy function** must remain (API consumers may call it directly).
 
 ### Ideas to Consider (not exhaustive)
@@ -251,7 +251,7 @@ Optimize this code **further** for speed while maintaining prediction accuracy.
 pip install numpy flask requests strict-rfc3339
 
 # Start server
-python -m tawhiri.manager --port 5000 &
+python -m skystream.manager --port 5000 &
 
 # Run benchmark
 python -c "

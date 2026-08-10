@@ -3,9 +3,9 @@ __pycache__/
 *.pyc
 *.so
 build/
-tawhiri/*.c
+skystream/*.c
 dist/
-Tawhiri.egg-info/
+Skystream.egg-info/
 test_prediction_data.js
 test_prediction.kml
 loglog.png

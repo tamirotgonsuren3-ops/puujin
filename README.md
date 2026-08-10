@@ -1,10 +1,10 @@
 # T&#257;whirim&#257;tea
 
-[![Documentation Status](https://readthedocs.org/projects/tawhiri/badge/?version=latest)](https://readthedocs.org/projects/tawhiri/?badge=latest)
+[![Documentation Status](https://readthedocs.org/projects/skystream/badge/?version=latest)](https://readthedocs.org/projects/skystream/?badge=latest)
 
 ## Introduction
 
-Tawhiri is the name given to the next version of the CUSF Landing Prediction
+Skystream is the name given to the next version of the CUSF Landing Prediction
 Software, which will probably be different enough from the current version
 (see below) to warrant a new name.
 
@@ -12,15 +12,15 @@ The name comes from a
 [M&#257;ori](http://en.wikipedia.org/wiki/M%C4%81ori_people)
 god of weather, which rather aptly
 &ldquo;drove Tangaroa and his progeny into the sea &rdquo;
-[(WP)](http://en.wikipedia.org/wiki/Tawhiri).
+[(WP)](http://en.wikipedia.org/wiki/Skystream).
 
-This repository is a fork of the original [CUSF repository](https://github.com/cuspaceflight/tawhiri) with the following additions:
+This repository is a fork of the original [CUSF repository](https://github.com/cuspaceflight/skystream) with the following additions:
 * Docker container build scripts.
 * Addition of 'reverse profile' predictions, allowing estimation of balloon launch sites.
 * Addition of KML and CSV formatted responses.
 
-### SondeHub Tawhiri Instance
-An instance of this predictor is used within the [SondeHub](https://sondehub.org) Radiosonde and Amateur balloon tracking database and mapping system, with the main API URL available at: https://api.v2.sondehub.org/tawhiri  (e.g. replace http://predict.cusf.co.uk/api/v1/ in the CUSF [API documentation](https://tawhiri.readthedocs.io/en/latest/api.html) with https://api.v2.sondehub.org/tawhiri)
+### SondeHub Skystream Instance
+An instance of this predictor is used within the [SondeHub](https://sondehub.org) Radiosonde and Amateur balloon tracking database and mapping system, with the main API URL available at: https://api.v2.sondehub.org/skystream  (e.g. replace http://predict.cusf.co.uk/api/v1/ in the CUSF [API documentation](https://skystream.readthedocs.io/en/latest/api.html) with https://api.v2.sondehub.org/skystream)
 
 Please note this API is intended for use by the SondeHub and SondeHub-Amateur tracker websites, for other internal SondeHub use, and limited use by other amateur high-altitude-ballooning applications (e.g. ChaseMapper). If you intend to use this API heavily, or in a commercial setting, please [contact us](https://github.com/projecthorus/sondehub-infra/wiki#contacts) to discuss options. Heavy use of this API may result in it rate limiting or IP blocks. 
 
@@ -28,10 +28,10 @@ Please note this API is intended for use by the SondeHub and SondeHub-Amateur tr
 ## More information
 
 Please see the [CUSF wiki](http://www.cusf.co.uk/wiki/), which contains pages
-on [Tawhiri](http://www.cusf.co.uk/wiki/tawhiri:start) and [prediction in
+on [Skystream](http://www.cusf.co.uk/wiki/skystream:start) and [prediction in
 general](http://www.cusf.co.uk/wiki/landing_predictor).
 
-[More detailed API and setup documentation](http://tawhiri.cusf.co.uk/).
+[More detailed API and setup documentation](http://skystream.cusf.co.uk/).
 
 ## Setup
 
@@ -60,23 +60,23 @@ after modifying any `.pyx` files.
 
 Run with:
 ```bash
-$ tawhiri-webapp runserver
+$ skystream-webapp runserver
 ```
 
 ### Downloader
 
 The downloader was written before Python had good cooperative concurrency
 support, and so is instead a [separate
-application](https://github.com/cuspaceflight/tawhiri-downloader) in OCaml.
+application](https://github.com/cuspaceflight/skystream-downloader) in OCaml.
 
-A containerised version of tawhiri-downloader, intended for use within the [SondeHub system](https://github.com/projecthorus/sondehub-infra/wiki) is available here: https://github.com/projecthorus/tawhiri-downloader-container/
+A containerised version of skystream-downloader, intended for use within the [SondeHub system](https://github.com/projecthorus/sondehub-infra/wiki) is available here: https://github.com/projecthorus/skystream-downloader-container/
 
 ## Docker
 
 ### Build
 
 ```bash
-docker build -t tawhiri .
+docker build -t skystream .
 ```
 
 ### Run
@@ -84,13 +84,13 @@ docker build -t tawhiri .
 Run the web API on port 8000:
 
 ```bash
-docker run -p 8000:8000 tawhiri
+docker run -p 8000:8000 skystream
 ```
 
 With a local data directory mounted (for GFS weather model data):
 
 ```bash
-docker run -p 8000:8000 -v ./data:/srv/tawhiri-datasets tawhiri
+docker run -p 8000:8000 -v ./data:/srv/skystream-datasets skystream
 ```
 
 ### Docker Compose
@@ -104,7 +104,7 @@ docker-compose up
 ## Frontend (separate_frontend)
 
 A standalone single-page frontend app built with Vite + vanilla JS + Leaflet.
-It connects to the Tawhiri API and provides Weather, Prediction, and Best Launch Sites tabs.
+It connects to the Skystream API and provides Weather, Prediction, and Best Launch Sites tabs.
 
 ### Run (development)
 
@@ -154,11 +154,11 @@ Static files are output to `separate_frontend/dist/`.
 
 ### API proxy note
 
-In production (Cloudflare Pages, etc.), the frontend expects the Tawhiri API
+In production (Cloudflare Pages, etc.), the frontend expects the Skystream API
 at the same origin under `/api/v1/`. If your API is hosted elsewhere, update
 `src/api.js` or set up a rewrite rule in your hosting platform.
 
 ## License
 
-Tawhiri is Copyright 2014 (see AUTHORS & individual files) and licensed under
+Skystream is Copyright 2014 (see AUTHORS & individual files) and licensed under
 the [GNU GPL 3](http://gplv3.fsf.org/) (see LICENSE).

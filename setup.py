@@ -10,11 +10,11 @@ except ImportError:
      cython_present = False
 
 if cython_present:
-    ext_modules = cythonize("tawhiri/*.pyx")
+    ext_modules = cythonize("skystream/*.pyx")
 else:
-    files = fnmatch.filter(os.listdir("tawhiri"), "*.c")
+    files = fnmatch.filter(os.listdir("skystream"), "*.c")
     submodules = [n[:-2] for n in files]
-    ext_modules = [Extension('tawhiri.' + sm, ['tawhiri/' + sm + '.c'])
+    ext_modules = [Extension('skystream.' + sm, ['skystream/' + sm + '.c'])
                    for sm in submodules]
 
 try:
@@ -24,7 +24,7 @@ except (IOError, ImportError):
     long_description = ''
 
 def get_version():
-    with open("tawhiri/__init__.py") as f:
+    with open("skystream/__init__.py") as f:
         for line in f:
             if line.startswith("__version__"):
                 return line[15:-2]
@@ -32,21 +32,21 @@ def get_version():
 
 entry_points = {
         "console_scripts": [
-            "tawhiri-webapp = tawhiri.manager:main",
+            "skystream-webapp = skystream.manager:main",
         ],
 }
 
 setup(
-    name="Tawhiri",
+    name="Skystream",
     version=get_version(),
     author='Cambridge University Spaceflight',
     author_email='contact@cusf.co.uk',
-    packages=['tawhiri'],
-    package_data={"tawhiri": ["template.kml"]},
+    packages=['skystream'],
+    package_data={"skystream": ["template.kml"]},
     zip_safe=False,
     entry_points=entry_points,
     ext_modules=ext_modules,
-    url='http://www.cusf.co.uk/wiki/tawhiri:start',
+    url='http://www.cusf.co.uk/wiki/skystream:start',
     license='GPLv3+',
     description='High Altitude Balloon Landing Prediction Software',
     long_description=long_description,

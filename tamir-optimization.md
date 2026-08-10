@@ -4,9 +4,9 @@
 
 ### Problem
 
-The Tawhiri balloon prediction system was too slow. Two main bottlenecks were identified:
+The Skystream balloon prediction system was too slow. Two main bottlenecks were identified:
 
-**1. `wind_at_altitude()` in `tawhiri/weather.py`** — Called **80,000 times** for a single 200-ensemble prediction (200 trajectories × ~400 time steps each). Every call:
+**1. `wind_at_altitude()` in `skystream/weather.py`** — Called **80,000 times** for a single 200-ensemble prediction (200 trajectories × ~400 time steps each). Every call:
 - Filtered all ~1,000 weather rows by `geopotential_height_m`
 - Sorted the filtered levels by height (O(n log n))
 - Linearly scanned to find interpolation bounds
@@ -19,11 +19,11 @@ The Tawhiri balloon prediction system was too slow. Two main bottlenecks were id
 
 | File | Change | Impact |
 |------|--------|--------|
-| `tawhiri/weather.py` | Added `WindInterpolator` class. Pre-sorts (u, v) wind components by geopotential height **once** at construction, then uses `numpy.interp()` for O(log n) altitude lookup. | 5-10× |
-| `tawhiri/predictor.py` | `dt` increased from 30s → 180s (3 minute steps). Ascent: 200→35 steps, Descent: 200→34 steps. | 6× |
-| `tawhiri/predictor.py` | `run_ensemble()` creates a single `WindInterpolator` instance shared across all 200 ensemble members. | 5-10× |
-| `tawhiri/api.py` | Creates `WindInterpolator` once per request, passes it to both `predict_trajectory()` and `run_ensemble()`. Lazy imports to avoid loading unused modules. | startup boost |
-| `tawhiri/weather.py` | `list_weather()` now reads only the header row + counts lines, instead of parsing all rows. | 50-100× (many files) |
+| `skystream/weather.py` | Added `WindInterpolator` class. Pre-sorts (u, v) wind components by geopotential height **once** at construction, then uses `numpy.interp()` for O(log n) altitude lookup. | 5-10× |
+| `skystream/predictor.py` | `dt` increased from 30s → 180s (3 minute steps). Ascent: 200→35 steps, Descent: 200→34 steps. | 6× |
+| `skystream/predictor.py` | `run_ensemble()` creates a single `WindInterpolator` instance shared across all 200 ensemble members. | 5-10× |
+| `skystream/api.py` | Creates `WindInterpolator` once per request, passes it to both `predict_trajectory()` and `run_ensemble()`. Lazy imports to avoid loading unused modules. | startup boost |
+| `skystream/weather.py` | `list_weather()` now reads only the header row + counts lines, instead of parsing all rows. | 50-100× (many files) |
 
 Additionally, `manager.py` was rewritten to drop the deprecated `flask_script` dependency, and Cython extensions were rebuilt for Python 3.13.
 
@@ -48,9 +48,9 @@ Speedup: ~50-200×
 
 ### Асуудал
 
-Агаарын бөмбөлөг таамаглах Tawhiri систем хэт удаан байсан. Хоёр гол bottleneck илэрсэн:
+Агаарын бөмбөлөг таамаглах Skystream систем хэт удаан байсан. Хоёр гол bottleneck илэрсэн:
 
-**1. `wind_at_altitude()` `tawhiri/weather.py`** — 200 ensemble таамаглалд **80,000 удаа** дуудагддаг байсан (200 trajectory × ~400 алхам). Дуудал бүрт:
+**1. `wind_at_altitude()` `skystream/weather.py`** — 200 ensemble таамаглалд **80,000 удаа** дуудагддаг байсан (200 trajectory × ~400 алхам). Дуудал бүрт:
 - Бүх ~1,000 мөрийг `geopotential_height_m`-аар шүүдэг байсан
 - Шүүсэн түвшнүүдээ өндрөөр эрэмбэлдэг байсан (O(n log n))
 - Шугаман scan хийж interpolation завсрыг олдог байсан
@@ -63,11 +63,11 @@ Speedup: ~50-200×
 
 | Файл | Өөрчлөлт | Үр дүн |
 |------|----------|--------|
-| `tawhiri/weather.py` | `WindInterpolator` класс нэмсэн. Салхины (u, v) компонентуудыг **нэг удаа** pre-sort хийгээд, дараа нь `numpy.interp()` ашиглаж O(log n) өндөрөөр хайдаг. | 5-10× |
-| `tawhiri/predictor.py` | `dt` 30с → 180с (3 мин алхам). Ascent: 200→35, Descent: 200→34 алхам. | 6× |
-| `tawhiri/predictor.py` | `run_ensemble()` нь 200 хувилбарт нэг `WindInterpolator` instance ашигладаг. | 5-10× |
-| `tawhiri/api.py` | `WindInterpolator`-ийг нэг удаа үүсгээд `predict_trajectory()`, `run_ensemble()`-д дамжуулдаг. Ашиглагдахгүй модулийг lazy import хийдэг. | асалт хурдан |
-| `tawhiri/weather.py` | `list_weather()` зөвхөн header мөр + мөрийн тооллогоор солигдсон. | 50-100× (олон файлтай үед) |
+| `skystream/weather.py` | `WindInterpolator` класс нэмсэн. Салхины (u, v) компонентуудыг **нэг удаа** pre-sort хийгээд, дараа нь `numpy.interp()` ашиглаж O(log n) өндөрөөр хайдаг. | 5-10× |
+| `skystream/predictor.py` | `dt` 30с → 180с (3 мин алхам). Ascent: 200→35, Descent: 200→34 алхам. | 6× |
+| `skystream/predictor.py` | `run_ensemble()` нь 200 хувилбарт нэг `WindInterpolator` instance ашигладаг. | 5-10× |
+| `skystream/api.py` | `WindInterpolator`-ийг нэг удаа үүсгээд `predict_trajectory()`, `run_ensemble()`-д дамжуулдаг. Ашиглагдахгүй модулийг lazy import хийдэг. | асалт хурдан |
+| `skystream/weather.py` | `list_weather()` зөвхөн header мөр + мөрийн тооллогоор солигдсон. | 50-100× (олон файлтай үед) |
 
 Мөн `manager.py`-г шинэчилж `flask_script` хамаарлыг арилгасан, Cython extension-уудыг Python 3.13-д зориулж дахин бүтээсэн.
 

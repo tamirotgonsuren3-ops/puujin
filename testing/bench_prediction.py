@@ -6,9 +6,9 @@ import time
 from datetime import timedelta
 import calendar
 
-from tawhiri import solver, models
-from tawhiri.dataset import Dataset as WindDataset
-from tawhiri.warnings import WarningCounts
+from skystream import solver, models
+from skystream.dataset import Dataset as WindDataset
+from skystream.warnings import WarningCounts
 from ruaumoko import Dataset as ElevationDataset
 
 elevation = ElevationDataset()

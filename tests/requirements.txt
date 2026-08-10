@@ -1,4 +1,4 @@
-# Requirements for tawhiri test suite
+# Requirements for skystream test suite
 mock
 flask-testing
 

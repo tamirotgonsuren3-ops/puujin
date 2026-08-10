@@ -12,8 +12,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "Starting Tawhiri server on port $PORT..."
-python -m tawhiri.manager --port $PORT &
+echo "Starting Skystream server on port $PORT..."
+python -m skystream.manager --port $PORT &
 SERVER_PID=$!
 
 echo "Waiting for server..."

@@ -7,7 +7,7 @@ services:
   downloader:
     image: ghcr.io/projecthorus/tawhiri-downloader-container:latest
     volumes:
-      - ./data/gfs:/srv/tawhiri-datasets
+      - ./data/gfs:/srv/skystream-datasets
     environment:
       - PYTHONUNBUFFERED=1 # used to allow python logs to output better
       - TZ=UTC
@@ -17,7 +17,7 @@ services:
     image: ghcr.io/projecthorus/tawhiri:master
     volumes:
       - ruaumoko:/srv
-      - model:/srv/tawhiri-datasets
+      - model:/srv/skystream-datasets
     entrypoint: /root/.local/bin/ruaumoko-download
     command: [ "-v" ]
     platform: "linux/amd64"
@@ -30,25 +30,25 @@ services:
         condition: service_completed_successfully
     image: ghcr.io/projecthorus/tawhiri-downloader-container:latest
     volumes:
-      - model:/srv/tawhiri-datasets
+      - model:/srv/skystream-datasets
     environment:
       - PYTHONUNBUFFERED=1 # used to allow python logs to output better
       - TZ=UTC
     entrypoint: /root/tawhiri-downloader/default/main.exe
     command: [ "daemon", "-base-url", "aws-mirror" ]
 
-  tawhiri:
+  skystream:
     build:
       context: .
       dockerfile: Dockerfile
-    image: tawhiri-custom:latest
+    image: skystream-custom:latest
 
     # image: ghcr.io/projecthorus/tawhiri:master
     volumes:
       - ruaumoko:/srv
-      - ./data:/srv/tawhiri-datasets
+      - ./data:/srv/skystream-datasets
     # tweak workers / threads for performance based on cpu cores
-    command: [ "/root/.local/bin/gunicorn", "-b", "0.0.0.0:8000", "--workers=1", "--timeout=3", "--keep-alive=65", "--threads=20", "tawhiri.api:app" ]
+    command: [ "/root/.local/bin/gunicorn", "-b", "0.0.0.0:8000", "--workers=1", "--timeout=3", "--keep-alive=65", "--threads=20", "skystream.api:app" ]
     ports:
       - 8000:8000
     platform: "linux/amd64"

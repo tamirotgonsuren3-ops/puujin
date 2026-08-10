@@ -27,23 +27,23 @@ The last line (re-)builds the Cython extensions, and needs to be run again after
 Downloader
 ~~~~~~~~~~
 
-The downloader was written before Python had good cooperative concurrency support, and so is instead a `separate application <https://github.com/cuspaceflight/tawhiri-downloader>`_ in OCaml.
+The downloader was written before Python had good cooperative concurrency support, and so is instead a `separate application <https://github.com/cuspaceflight/skystream-downloader>`_ in OCaml.
 
 Web API
 ~~~~~~~
 
-The web API may be run in a development web-server using the ``tawhiri-webapp``
-script. If necessary, you can use the ``TAWHIRI_SETTINGS`` environment variable
+The web API may be run in a development web-server using the ``skystream-webapp``
+script. If necessary, you can use the ``SKYSTREAM_SETTINGS`` environment variable
 to load configuration from a file:
 
 .. code:: bash
 
     $ cat > devel-settings.txt <<EOL
     ELEVATION_DATASET = '/path/to/ruaumoko-dataset'
-    WIND_DATASET_DIR = '/path/to/tawhiri-datasets'
+    WIND_DATASET_DIR = '/path/to/skystream-datasets'
     EOL
-    $ tawhiri-webapp runserver -rd
+    $ skystream-webapp runserver -rd
 
-See the output of ``tawhiri-webapp -?`` and ``tawhiri-webapp runserver -?`` for
+See the output of ``skystream-webapp -?`` and ``skystream-webapp runserver -?`` for
 more information.
 

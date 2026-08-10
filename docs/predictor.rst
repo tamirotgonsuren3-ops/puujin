@@ -74,7 +74,7 @@ We want to be able to specify several models, and then “swap bits” out, or p
 * constant ascent
 * something more exotic, say, parachute glide
 
-For the majority of cases, a linear combination of the models we are interested in will suffice. Note that a function that linearly combines models is itself a model; see :meth:`tawhiri.models.make_linear_model`.
+For the majority of cases, a linear combination of the models we are interested in will suffice. Note that a function that linearly combines models is itself a model; see :meth:`skystream.models.make_linear_model`.
 
 Termination functions
 ---------------------
@@ -105,23 +105,23 @@ Note that a function returns ``True`` to indicate that the prediction should sto
 …combinations thereof
 ~~~~~~~~~~~~~~~~~~~~~
 
-Similarly to the ability to linearly combine models, we can “OR” termination functions together with :meth:`tawhiri.models.make_any_terminator`.
+Similarly to the ability to linearly combine models, we can “OR” termination functions together with :meth:`skystream.models.make_any_terminator`.
 
 Chaining
 --------
 
-We want to chain stages of a prediction together: this essentially amounts to running several predictions, with the initial conditions of the next prediction being the final position of the last, and concatenating the results (see :meth:`tawhiri.solver.solve`).
+We want to chain stages of a prediction together: this essentially amounts to running several predictions, with the initial conditions of the next prediction being the final position of the last, and concatenating the results (see :meth:`skystream.solver.solve`).
 
-:mod:`tawhiri.models` contains a few “pre-defined profiles”, that is, functions that take some configuration and produce a chain of stages for a common scenario.
+:mod:`skystream.models` contains a few “pre-defined profiles”, that is, functions that take some configuration and produce a chain of stages for a common scenario.
 
-As an example, :meth:`tawhiri.models.standard_profile` produces the chain containing two stages:
+As an example, :meth:`skystream.models.standard_profile` produces the chain containing two stages:
 
 * stage 1
 
-  * model: a linear combination (:meth:`tawhiri.models.make_linear_model`) of constant ascent (:meth:`tawhiri.models.make_constant_ascent`) and wind velocity :meth:`tawhiri.models.make_wind_velocity`)
-  * termination condition: above-a-certain-altitude (:meth:`tawhiri.models.make_burst_termination`)
+  * model: a linear combination (:meth:`skystream.models.make_linear_model`) of constant ascent (:meth:`skystream.models.make_constant_ascent`) and wind velocity :meth:`skystream.models.make_wind_velocity`)
+  * termination condition: above-a-certain-altitude (:meth:`skystream.models.make_burst_termination`)
 
 * stage 2
 
-  * model: a linear combination of “drag descent” (:meth:`tawhiri.models.make_drag_descent`) and wind velocity
-  * termination condition: positive altitude (:meth:`tawhiri.models.ground_termination`)
+  * model: a linear combination of “drag descent” (:meth:`skystream.models.make_drag_descent`) and wind velocity
+  * termination condition: positive altitude (:meth:`skystream.models.ground_termination`)

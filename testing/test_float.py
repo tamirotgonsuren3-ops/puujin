@@ -8,8 +8,8 @@ from datetime import datetime
 import json
 import calendar
 
-from tawhiri import solver, models, kml
-from tawhiri.dataset import Dataset as WindDataset
+from skystream import solver, models, kml
+from skystream.dataset import Dataset as WindDataset
 from ruaumoko import Dataset as ElevationDataset
 
 lat0 = 52.5563

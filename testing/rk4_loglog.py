@@ -4,7 +4,7 @@ matplotlib.use('Agg')
 import numpy as np
 import matplotlib.pyplot as plt
 
-from tawhiri.solver import rk4
+from skystream.solver import rk4
 
 
 def f(t, lat, lng, alt):

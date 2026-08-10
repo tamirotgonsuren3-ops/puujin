@@ -1,5 +1,5 @@
 import multiprocessing
 
-bind = "unix:/run/tawhiri/v1.sock"
-pidfile = "/run/tawhiri/v1.pid"
+bind = "unix:/run/skystream/v1.sock"
+pidfile = "/run/skystream/v1.pid"
 workers = 12

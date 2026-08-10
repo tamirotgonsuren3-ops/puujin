@@ -7,5 +7,5 @@ include LICENCE
 include README.md
 include requirements.txt
 
-include tawhiri/template.kml
-recursive-include tawhiri *.pyx
+include skystream/template.kml
+recursive-include skystream *.pyx

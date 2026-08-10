@@ -2,7 +2,7 @@ import os
 import numpy as np
 import logging
 from datetime import datetime
-from tawhiri.wind import Dataset, unpack_grib
+from skystream.wind import Dataset, unpack_grib
 
 directory = "datasets"
 ds_time = datetime(2013, 7, 9, 12, 0, 0)

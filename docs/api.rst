@@ -1,7 +1,7 @@
 API
 ===
 
-Tawhiri provides a simple API for requesting predictions. The current API
+Skystream provides a simple API for requesting predictions. The current API
 version is `Version 1`_.
 
 .. _Ruaumoko: http://www.cusf.co.uk/wiki/Ruaumoko
@@ -14,15 +14,15 @@ API Endpoint
 There is a single endpoint, http://predict.cusf.co.uk/api/v1/, to which ``GET``
 requests must be made with request parameters in the query string.
 
-The SondeHub hosted version of this API is available at: https://api.v2.sondehub.org/tawhiri
+The SondeHub hosted version of this API is available at: https://api.v2.sondehub.org/skystream
 
 
 Profiles
 ~~~~~~~~
-Tawhiri supports multiple flight profiles which contain a description of the
+Skystream supports multiple flight profiles which contain a description of the
 model chain to be used when predicting a specific flight type.
 
-Tawhiri currently supports the following profiles:
+Skystream currently supports the following profiles:
  * Standard Profile - ``standard_profile``
  * Float Profile - ``float_profile``
  * Reverse Profile - ``reverse_profile``
@@ -49,7 +49,7 @@ A profile for back-tracking the path of a balloon in flight, to estimate the
 launch site. This profile requires a known position (lat, lon, altitude) of
 the flight be provided (as launch latitude / longitude / altitude), along with
 a time and an ascent rate. The time provided should be the time the balloon was
-at the provided position - Tawhiri will esimate the launch time.
+at the provided position - Skystream will esimate the launch time.
 
 The API refers to this profile as ``reverse_profile``.
 

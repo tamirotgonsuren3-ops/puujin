@@ -1,22 +1,22 @@
 # Copyright 2014 (C) Priyesh Patel
 #
-# This file is part of Tawhiri.
+# This file is part of Skystream.
 #
-# Tawhiri is free software: you can redistribute it and/or modify
+# Skystream is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 #
-# Tawhiri is distributed in the hope that it will be useful,
+# Skystream is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with Tawhiri.  If not, see <http://www.gnu.org/licenses/>.
+# along with Skystream.  If not, see <http://www.gnu.org/licenses/>.
 
 """
-Provide the HTTP API for Tawhiri.
+Provide the HTTP API for Skystream.
 """
 
 from flask import Flask, Blueprint,jsonify, request, g
@@ -31,9 +31,9 @@ import datetime
 import logging
 
 
-from tawhiri import solver, models
-from tawhiri.dataset import Dataset as WindDataset
-from tawhiri.warnings import WarningCounts
+from skystream import solver, models
+from skystream.dataset import Dataset as WindDataset
+from skystream.warnings import WarningCounts
 from ruaumoko import Dataset as ElevationDataset
 
 
@@ -245,31 +245,31 @@ def run_prediction(req):
     # Dataset
     try:
         if req['dataset'] == LATEST_DATASET_KEYWORD:
-            tawhiri_ds = WindDataset.open_latest(persistent=True, directory=ds_dir)
+            skystream_ds = WindDataset.open_latest(persistent=True, directory=ds_dir)
         else:
-            tawhiri_ds = WindDataset(datetime.fromtimestamp(req['dataset']), directory=ds_dir)
+            skystream_ds = WindDataset(datetime.fromtimestamp(req['dataset']), directory=ds_dir)
     except IOError:
         raise InvalidDatasetException("No matching dataset found.")
     except ValueError as e:
         raise InvalidDatasetException(*e.args)
 
-    # Note that hours and minutes are set to 00 as Tawhiri uses hourly datasets
+    # Note that hours and minutes are set to 00 as Skystream uses hourly datasets
     resp['request']['dataset'] = \
-            tawhiri_ds.ds_time.strftime("%Y-%m-%dT%H:00:00Z")
+            skystream_ds.ds_time.strftime("%Y-%m-%dT%H:00:00Z")
 
     # Stages
     if req['profile'] == PROFILE_STANDARD:
         stages = models.standard_profile(req['ascent_rate'],
                                          req['burst_altitude'],
                                          req['descent_rate'],
-                                         tawhiri_ds,
+                                         skystream_ds,
                                          ruaumoko_ds(),
                                          warningcounts)
     elif req['profile'] == PROFILE_FLOAT:
         stages = models.float_profile(req['ascent_rate'],
                                       req['float_altitude'],
                                       req['stop_datetime'],
-                                      tawhiri_ds,
+                                      skystream_ds,
                                       warningcounts)
     else:
         raise InternalException("No implementation for known profile.")
@@ -446,5 +446,5 @@ def macro_predict_endpoint():
 
 @app.route('/')
 def index():
-    return 'Hello, world! This is the Tawhiri API.'
+    return 'Hello, world! This is the Skystream API.'
 

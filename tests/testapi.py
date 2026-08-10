@@ -6,7 +6,7 @@ from flask_testing import TestCase
 from mock import patch, MagicMock
 from urllib.parse import urlencode
 
-from tawhiri.api import app
+from skystream.api import app
 
 # Root path for v1 API
 API_ROOT = '/api/v1/'
@@ -32,10 +32,10 @@ class BasicApiTest(TestCase):
         # Response should have an error description.
         self.assertIn('error', json_body)
 
-    @patch('tawhiri.models.standard_profile')
-    @patch('tawhiri.solver.solve')
-    @patch('tawhiri.api.WindDataset')
-    @patch('tawhiri.api.ruaumoko_ds')
+    @patch('skystream.models.standard_profile')
+    @patch('skystream.solver.solve')
+    @patch('skystream.api.WindDataset')
+    @patch('skystream.api.ruaumoko_ds')
     def test_simple_run(self, ruaumoko_ds_mock, wind_ds_mock, solve_mock, profile_mock):
         """Make a simple request for a landing prediction."""
 
@@ -48,7 +48,7 @@ class BasicApiTest(TestCase):
             ascent_rate=5, descent_rate=10, burst_altitude=30000,
         )
 
-        # We need to mock various tawhiri components:
+        # We need to mock various skystream components:
 
         # Mock ruaumoko's elevation API to always return 5m.
         ruaumoko_ds_mock().get = MagicMock(return_value=5)

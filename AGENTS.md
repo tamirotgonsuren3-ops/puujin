@@ -1,7 +1,7 @@
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
-This project is indexed by GitNexus as **tawhiri_customized** (492 symbols, 789 relationships, 31 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
+This project is indexed by GitNexus as **skystream_customized** (492 symbols, 789 relationships, 31 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
 
 > Index stale? Run `node .gitnexus/run.cjs analyze` from the project root — it auto-selects an available runner. No `.gitnexus/run.cjs` yet? `npx gitnexus analyze` (npm 11 crash → `npm i -g gitnexus`; #1939).
 
@@ -25,10 +25,10 @@ This project is indexed by GitNexus as **tawhiri_customized** (492 symbols, 789 
 
 | Resource | Use for |
 |----------|---------|
-| `gitnexus://repo/tawhiri_customized/context` | Codebase overview, check index freshness |
-| `gitnexus://repo/tawhiri_customized/clusters` | All functional areas |
-| `gitnexus://repo/tawhiri_customized/processes` | All execution flows |
-| `gitnexus://repo/tawhiri_customized/process/{name}` | Step-by-step execution trace |
+| `gitnexus://repo/skystream_customized/context` | Codebase overview, check index freshness |
+| `gitnexus://repo/skystream_customized/clusters` | All functional areas |
+| `gitnexus://repo/skystream_customized/processes` | All execution flows |
+| `gitnexus://repo/skystream_customized/process/{name}` | Step-by-step execution trace |
 
 ## CLI
 
